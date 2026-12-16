@@ -1,129 +1,99 @@
 <p align="center">
   <picture id="华农四季数字校园">
     <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.jpg">
-    <img src="docs/cover.jpg" width="100%" alt="华南农业大学四季数字校园封面。从左至右为行政楼花径、五号楼、华农牌坊和洪泽湖惠泽亭。">
+    <img src="docs/cover.jpg" width="100%" alt="SCAU 华南农业大学四季数字校园。四张渲染图从左到右是行政楼、五号楼、牌坊门和惠泽亭。">
   </picture>
 </p>
 
 <p align="center">
-  <a href="#使用与商用"><img src="docs/badges.svg" alt="Blender 5.2 LTS · Python 3.13 · 脚本 GPLv3 · 工具 MIT · 提示词 CC BY 4.0"></a>
+  <a href="#使用与商用"><img src="docs/badges.svg" alt="查看商用许可与署名要求。Blender 5.2 LTS · Python 3.13 · 脚本 GPLv3 · 工具 MIT · 提示词 CC BY 4.0"></a>
 </p>
 
-**SCAU Four Seasons** 是一个开放共建的三维建模项目。我们用 Blender 和 Python 还原华南农业大学五山校区。你可以补上记忆里的校园细节，也可以拿现有模型拍短片、做动画、开发游戏。
+**华农四季数字校园**是一个非官方开源项目。我们用 Blender 和 Python 重建华南农业大学五山校区。你可以在网页里骑小蓝逛校园，也可以下载模型，接着建自己熟悉的那栋楼。
 
-<p align="center">
-  <a href="#建模进度">建模进度</a> · <a href="#完善校园模型">完善模型</a> · <a href="#用模型做点好玩的">探索玩法</a> · <a href="#成果展示">成果展示</a>
-</p>
+[在线骑行](https://wushan.kw-aigc.cn/) · [下载模型](docs/REBUILD.md#从哪里开始) · [建模进度](#建模进度) · [参与建模](#完善校园模型)
+
+<details>
+<summary><strong>商用许可</strong> · 代码和提示词可商用，查看具体条件</summary>
+
+#### 使用与商用
+
+个人、公益和商业项目都可以按下表使用代码和提示词，无需另行申请。也欢迎你[介绍你的项目](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?title=%E5%95%86%E7%94%A8%E4%BA%A4%E6%B5%81)。
+
+| 你要使用的内容 | 许可 | 使用要求 |
+| --- | --- | --- |
+| Blender 脚本和配套模块 | [GPL-3.0-only](LICENSE) | 分发时保留声明，按 GPLv3 提供相应源码。 |
+| 独立工具和网页客户端代码 | [MIT](LICENSE-MIT) | 分发时保留版权和许可声明。 |
+| 原版提示词和模板 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) | 署名 KevinYoung-Kw，附上原文和许可链接，注明改动。 |
+
+各脚本以文件开头的许可标识（SPDX）为准。模型、地图、配乐和品牌标识请分别核对来源。第三方素材沿用各自许可。
+
+[车模来源](models/README.md) · [网页素材与署名](web/README.md#资料与署名) · [地形数据来源](src/campus/terrain74/CREDITS.md)
+
+封面的四张图来自项目渲染。SCAU 字标由几何线条绘成，中文标题用[思源宋体](https://github.com/adobe-fonts/source-han-serif/blob/release/LICENSE.txt)，五号楼拆解图用[思源黑体](https://github.com/adobe-fonts/source-han-sans/blob/release/LICENSE.txt)。
+
+地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)（[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)）。补充轮廓来自 [East Asian Buildings](https://doi.org/10.5281/zenodo.8174931)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。
+
+</details>
 
 ## 建模进度
 
-**外景任务已完成 26/40（65%）**　`█████████████░░░░░░░`
+我们对照楼名和楼号，查了五山校区的 **372 栋楼**。其中 **27 栋有独立模型（7.26%）**，其余 345 栋还要补建或核实。
 
-我们把五山校区划为 10 个片区，每区计 4 项外景任务。室内场景和骑行功能另行记录。
+| 数量 | 建模情况 |
+| ---: | --- |
+| 27&nbsp;栋 | **独立模型**。第五教学楼（教五）A 栋的模型保留了“润华楼”题字和门前的两根斜柱。 |
+| 196&nbsp;栋 | **通用模型**。启林南 33 栋和 34 栋都按六层住宅建，实际层数和阳台样式还要核实。 |
+| 26&nbsp;栋 | **楼号待确认**。教五的南、中、北三翼都有模型，和 B、C、D 栋的对应关系还没查清。 |
+| 123&nbsp;栋 | **未找到模型**。校舍资料里提到了嵩山 21 栋，我们还没在工程里找到它。 |
 
-| 阶段 | 片区 | 进展与待办 |
-| --- | :---: | --- |
-| 基础布局 | 10/10 | 十个片区已连成一张底图，局部[坡度](docs/progress/README.md#五山地形)还在校正。 |
-| 地标建模 | 8/10 | 燕山和茶山还缺代表建筑的独立建模脚本。 |
-| 近景渲染 | 8/10 | 已有[教五门廊与连廊](docs/progress/README.md#启林南的两项外景记录)等近景，可对照实拍检查细节。 |
-| 逐栋复核 | 0/10 | 每个片区都还需要逐栋核对位置、层数和立面。 |
+**单看楼栋数，算不出全校的完成率。** 我们对照照片核过教五 [A702 自修室](docs/progress/README.md#教五-a702-自修室)的桌椅和过道，楼下入口的台阶还有待实测。
+
+<sub>2026-12-16 · R74.4 · [逐栋清单](docs/progress/districts/buildings.csv) · [统计方法](docs/progress/districts/README.md#怎么算) · [建模记录](docs/progress/README.md)</sub>
+
+### 在地图上找一栋楼
+
+点开地图就能查看对应片区的清单。图上的数字是清单编号的末三位。比如启林南图上的 **009** 对应 **QN-009**，也就是学生宿舍 **33 栋**。
+
+<p align="center">
+  <a href="docs/progress/districts/audit/qilin_south.md"><img width="382" src="docs/progress/districts/audit/qilin_south.svg" alt="启林南楼栋图，教五在左，右侧是真维斯候选位置、荷园和宿舍区"></a>
+  <a href="docs/progress/districts/audit/songshan.md"><img width="382" src="docs/progress/districts/audit/songshan.svg" alt="嵩山楼栋图，左下角的 001 和 002 分别是三角市和绿榕园"></a>
+</p>
+
+[十区总表](docs/progress/districts/README.md) · [宿舍楼号](docs/progress/districts/dormitories.csv) · [五山基地](docs/progress/districts/README.md#五山基地) · [校道清单](docs/progress/districts/roads.csv)
 
 <details>
-<summary>找到你熟悉的片区，看看还缺哪些细节</summary>
+<summary>按片区打开地图和楼栋清单</summary>
 
-| 片区 | 得分 | 建筑与机位 | 待核细节 |
-| --- | :---: | --- | --- |
-| 中心区 | 3/4 | [图书馆门廊](src/campus/libdetail.py) W65 | 周边楼高 |
-| 南区 | 3/4 | [五山老宿舍](src/campus/residence.py) W77 | 背窗和露台 |
-| 历史建筑区 | 3/4 | [五号楼](src/campus/landmarks/landmarks.py#L325) W71 | 背立面 |
-| 华山 | 3/4 | [标本园老传达室](src/campus/history.py#L32) W83 | 教一、教二外观 |
-| 嵩山 | 3/4 | [绿榕园饭堂](src/campus/r41/green.py) G1 | 住宅楼用途 |
-| 泰山 | 3/4 | [第四教学楼](src/campus/clocktower.py) W61 | 两翼窗列 |
-| 启林北 | 3/4 | [稻香园饭堂](src/campus/dining.py#L79) W67 | 宿舍间距 |
-| 燕山 | 1/4 | 六一运动场周边 | 学院楼位置 |
-| 启林南 | 3/4 | [教五润华楼、北院连廊](docs/progress/README.md#启林南的两项外景记录) | 各翼层数、桥层与窗列 |
-| 茶山 | 1/4 | 教工住宅 | 楼层和立面 |
+[中心区](docs/progress/districts/audit/center.md) · [南区](docs/progress/districts/audit/south.md) · [历史建筑区](docs/progress/districts/audit/history.md) · [华山](docs/progress/districts/audit/huashan.md) · [嵩山](docs/progress/districts/audit/songshan.md)
 
-每区按四项计分。建好基础布局、为至少一座地标单独编写建模代码、渲染该地标近景、逐栋核对位置和立面（含层数），各得 1 分。只计有记录的项目。
-
-[W 系列](src/campus/route.py#L95-L123)来自 83 个勘景机位，[G1](src/campus/r42/track42.py#L10-L11) 是绿榕园门前的近景。教五采用独立近景机位。四季样片每季另有 4 个标准机位，不重复计分。
-
-[补充照片或线索](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?template=campus.yml) · [更新进度的方法](REFERENCE.md#建模进度)
+[泰山](docs/progress/districts/audit/taishan.md) · [启林北](docs/progress/districts/audit/qilin_north.md) · [燕山](docs/progress/districts/audit/yanshan.md) · [启林南](docs/progress/districts/audit/qilin_south.md) · [茶山](docs/progress/districts/audit/chashan.md)
 
 </details>
 
-<details>
-<summary>近期更新 · 教五、三角市、绿榕园与早八骑行</summary>
+<a id="参与贡献"></a><a id="两种共建方式"></a>
 
-**2026 年 12 月 15 日**　启林南补记教五专项建模和近景实渲，各 1 项。新增[润华楼正门、连廊和 A702 自修室实渲](docs/progress/README.md)，同步记录三角市与绿榕园的实拍核对，以及启林北到华山游泳场的骑行支线。
+## 完善校园模型
 
-[早八游泳课 · 骑行建模](src/campus/ride69/README.md)　新增教二西侧六机位过带、启林北取盔与扣盔代码。可直接用 Python 复算前后轮的时间差。[五山地形](docs/progress/README.md#五山地形)另行校正，以上均不增加外景分数。
+[已登记的 92 栋学生宿舍](docs/progress/districts/README.md#宿舍)里，目前只有小五山的四栋和泰山 9 栋有独立模型。欢迎从你住过的那栋楼开始。
 
-</details>
-
-[查看建模记录](docs/progress/README.md) · [查阅共建手册](REFERENCE.md)
-
-<a id="参与贡献"></a>
-
-## 两种共建方式
-
-### 完善校园模型
-
-五号楼正面的六根廊柱已经建好了，背面的窗户还在核对。你拍的一张照片，能帮大家把窗户建对。下一位创作者，或许就会把镜头架在那扇窗前。
-
-- **补一个视角。** 拍下五号楼的背面，或教四两翼的窗列。[发来照片](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?template=campus.yml)，注明年份和拍摄方向。
-- **补一段记忆。** [三角市和绿榕园](docs/progress/README.md#三角市与绿榕园)的店招换过几回。写下你记得的年份、店名和隔壁那家店，就能帮大家[核对当年的街景](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?template=campus.yml)。
-- **改一处模型。** 从[五号楼示例](#五号楼)开始，改一处窗框或门廊，在同一机位渲染前后两张图，连同依据一起[提交修改](CONTRIBUTING.md#完善校园模型)。
-
-### 用模型做点好玩的
-
-把一栋楼建好，还能怎么玩？你可以让屋顶飞起来，也可以把每天走的那条路做成一道只有校友才懂的题。
-
-| 想试试什么 | 可以从这里开始 |
-| --- | --- |
-| 做一段建筑拆解动画 | [把五号楼拆成 12 个部件](#五号楼)，让屋顶、窗框、台基依次归位。 |
-| 拍一部《我的早八》 | 在[骑行地图里加一个起点](web/README.md#加一个骑行起点)，从宿舍骑到教室。在同一个路口拍下四季，再剪成一条短片。 |
-| 给校友出一道认路题 | [Fork 仓库](https://github.com/KevinYoung-Kw/scau-four-seasons/fork)，在网页版里隐藏地名，只留一个路口、一棵树，让大家猜这是哪儿。 |
-
-<details>
-<summary>也想建自己的学校？展开校园重建提示词</summary>
-
-#### 复刻自己的校园
-
-把地点和记忆填进【】里，交给能联网的模型扩写。例如「毕业那年的五山校区，午后刚下过雨，我骑着小蓝穿过花径，车筐里落了几片花瓣」。[华农项目的完整提示词](PROMPT.md)保留了原来的十章。
-
-> 我想重建【地点和年代】，最想重看的是【一段记忆】。请把它写成一份可直接执行的 Blender 三维重建提示词，先不建模。信息不足时只问一轮。我从哪儿走到哪儿？拐过弯第一眼看见什么？哪个细节一错，我就认不出这里？
->
-> 先联网找同期地图、航拍、老照片和路人拍的视频，沿途核对地形、楼距、树种和路口。用已知路宽或门洞尺寸定比例，从檐线和窗列还原机位。资料有冲突，注明年代与依据，分清实证和推测。用中英文查 Blender 手册和建模案例，比较国内外社区的做法。
->
-> 把我的记忆写成一段能连续拍完的运镜。相机在哪里下降？什么挡住了视线？走到哪一步才露出地标？沿途挑四处最能检验真实感的场景，逐处写清建筑细节和生活痕迹。按当地气候写出四季的花期、枝叶疏密、落花和日照变化。
->
-> 要求用 Python 在统一尺度下搭建可编辑的三维场景。先做这四处，分别渲染航拍远景、中景、平视和特写。对齐实拍，再绕到背面看屋檐厚度、窗洞进深。连续试拍，检查树叶闪烁、贴图拉伸和重复动作。请熟悉这里的人指出最不像的地方，改完重拍再扩建。
->
-> 只输出完整提示词，逐处写明做法和验收标准，把可编辑工程、脚本和四季样片列为交付物。
-
-</details>
-
-#### 五山作品展
-
-**把你的版本带回来给大家玩。** 一张截图、一段视频或一个 Fork 链接就能参展，无需合并代码。
-
-[**逛作品展**](https://github.com/KevinYoung-Kw/scau-four-seasons/issues?q=is%3Aissue%20label%3Ashowcase%20sort%3Acreated-desc)　·　[**贴出我的作品**](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?template=showcase.yml)　·　[投稿说明](docs/showcase/)
+- 记得宿舍入口朝哪边、三角市哪两家店挨着，可以[补充照片或线索](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?template=campus.yml)。写清地点、大概年份和观察方向就行。附图请去掉定位，遮住人脸、车牌和学号。
+- 会用 Blender，可以[找到对应的建模脚本](docs/REBUILD.md#按模块共建)，先补一段走廊或一排阳台。[提交修改](CONTRIBUTING.md#修改模型)时，请附上参考资料和同一角度的前后对照图。
 
 ## 成果展示
 
-你可以单独[运行五号楼示例](#五号楼)、[下载车模](models/)或[骑小蓝逛校园](#骑小蓝)。完整校区的 Blender 母工程和原始素材库未随仓库发布。
-
 ### 五号楼
 
-![五号楼分层模型和门廊一跨的构件示意](docs/five.jpg)
+![五号楼的屋面、楼体、门窗和台基分层展示，右侧是门廊的一跨](docs/five.jpg)
 
-左图从[校史馆模型](src/campus/landmarks/landmarks.py#L325)拆出屋面、楼体、门窗与台基。右图以项目渲染为参考，由 Nano Banana 3 绘制，展示门廊的一跨。完整模型有六根廊柱。
+左图是[五号楼校史馆](src/campus/landmarks/landmarks.py#L325)的分层模型，从上到下能看到屋面、楼体、门窗和台基。右图画的是门廊两根柱子之间的结构，由 Nano Banana 3 参照渲染图绘制。
+
+[下载五号楼分层模型](https://github.com/KevinYoung-Kw/scau-four-seasons/releases/download/blender-v1.0.0/Demo-five-layers.blend) · [其他单体模型](src/campus/terrain74/README.md#先选你想改的部分) · [地形和校道](src/campus/terrain74/README.md#只建地形校道和桥隧)
 
 <details>
-<summary>在 Blender 里运行五号楼示例，拆开 12 个部件</summary>
+<summary>用脚本生成五号楼，分别编辑 12 个部件</summary>
 
-安装 [Blender](https://www.blender.org/download/) 后，在终端运行以下命令。示例已在 Blender 5.2.2 LTS 验证，无需外部素材。
+安装 [Blender](https://www.blender.org/download/) 后，在终端运行下面三行命令。示例在 Blender 5.2.2 LTS 上测试过，无需另外下载素材。
 
 ```sh
 git clone https://github.com/KevinYoung-Kw/scau-four-seasons.git
@@ -131,70 +101,59 @@ cd scau-four-seasons
 blender --factory-startup -P src/campus/demo_five.py
 ```
 
-按 **F12** 渲染。默认显示整栋楼，把[示例](src/campus/demo_five.py)中的 `ANGLE` 改成 `0` 可看正立面。示例省略了封面精修版的门楣题字。
+按 **F12** 渲染。想从正面看，把[示例脚本](src/campus/demo_five.py)里的 `ANGLE` 改为 `0` 后重新运行。示例省略了封面里的门楣题字。
 
-要得到上图左侧的 4 层拆解视图，运行下面的命令。12 个部件可独立编辑。
+要看上图的四层拆解，在仓库根目录运行下面的命令。
 
 ```sh
 blender --factory-startup -P src/campus/demo_five.py -- --explode
 ```
 
+没有 Git，可以[下载源码 ZIP](https://github.com/KevinYoung-Kw/scau-four-seasons/archive/refs/heads/main.zip)，解压后进入项目目录，直接运行以 `blender` 开头的命令。如果终端找不到 `blender`，把它换成 Blender 可执行文件的完整路径。
+
 </details>
 
 <details>
-<summary>安装、机位校准与全校工程依赖</summary>
+<summary>用行政楼的实拍照片校准机位</summary>
 
-也可以[下载 ZIP](https://github.com/KevinYoung-Kw/scau-four-seasons/archive/refs/heads/main.zip)，解压后在仓库根目录运行任一 `blender` 命令。若系统找不到 `blender`，换用可执行文件的完整路径。
-
-[行政楼机位校准](src/seasons/research/architecture/photocal/fit.py)使用 52 个特征点拟合、13 个点复核，估计焦距约 27.5 mm。用 Python 3.13 在独立环境运行以下命令。
+[校准脚本](src/seasons/research/architecture/photocal/fit.py)用 52 个特征点拟合相机参数，另留 13 个点复核，估出的焦距约为 27.5 mm。在独立的 Python 3.13 环境中运行下面两行命令。
 
 ```sh
 python3 -m pip install numpy scipy
 python3 src/seasons/research/architecture/photocal/fit.py
 ```
 
-[全校组装脚本](src/campus/recreate.sh)还依赖建筑轮廓、高程、植被和机位等数据。仓库不含这些输入文件。
-
 </details>
 
 ### 骑小蓝
 
-<table>
-  <tr>
-    <th width="50%" align="center">Blender 车模</th>
-    <th width="50%" align="center">第一人称骑行</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><a href="models/README.md"><img src="docs/ride/bikes.jpg" width="768" alt="小黄与小蓝独立模型的 Blender 同框渲染"></a></td>
-    <td width="50%" align="center"><a href="https://github.com/KevinYoung-Kw/scau-four-seasons/releases/download/ride-v1.0.0/wushan-ride.html"><img src="docs/ride/through.webp" width="768" alt="骑小蓝穿过华农牌坊，在花坛边遇见校巴"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="models/xiaohuang/">小黄</a> · <a href="models/xiaolan/">小蓝</a></td>
-    <td align="center"><a href="https://github.com/KevinYoung-Kw/scau-four-seasons/releases/download/ride-v1.0.0/wushan-ride.html">下载</a> · <a href="web/">操作与源码</a></td>
-  </tr>
-</table>
+| [小黄和小蓝的 Blender 模型](models/) | [从牌坊出发，在线骑一圈](https://wushan.kw-aigc.cn/) |
+| :---: | :---: |
+| [![小黄和小蓝并排停放的模型渲染](docs/ride/bikes.jpg)](models/) | [![骑小蓝穿过华农牌坊，在花坛边遇到校巴](docs/ride/through.webp)](https://wushan.kw-aigc.cn/) |
 
-小黄（紫荆出行）和小蓝（哈啰出行）都能在 Blender 里编辑。网页端目前可以骑**小蓝**。
+[小黄](models/xiaohuang/)和[小蓝](models/xiaolan/)都能在 Blender 里编辑。网页里骑的是小蓝，点小地图选起点，按 **W** 加速、**B** 打铃。
 
-用电脑浏览器打开下载的 HTML（27.9 MB），按住 **W** 穿过牌坊，按 **B** 打铃。点小地图，从 25 个起点里选一段你最熟悉的路。
+[下载离线版](https://github.com/KevinYoung-Kw/scau-four-seasons/releases/download/ride-v1.0.0/wushan-ride.html) · [网页操作与源码](web/README.md) · [Blender 骑行镜头](src/campus/ride69/README.md)
 
----
+<a id="用模型做点好玩的"></a>
+
+做[早八游泳课](docs/progress/README.md#早上的游泳课)这段动画时，我们把镜头放在教二西侧的减速带旁。前轮先颠一下，过了将近半秒，后轮才跟上。想骑一遍自己上课的路线，可以[给地图加一个骑行起点](web/README.md#加一个骑行起点)。
+
+### 五山作品展
+
+[看看大家的作品](https://github.com/KevinYoung-Kw/scau-four-seasons/issues?q=is%3Aissue%20label%3Ashowcase%20sort%3Acreated-desc) · [分享截图、视频或项目链接](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?template=showcase.yml) · [投稿说明](docs/showcase/)
 
 <details>
-<summary>使用与商用 · 许可、署名与素材来源</summary>
+<summary>用这份提示词重建自己的学校</summary>
 
-#### 使用与商用
+#### 复刻自己的校园
 
-允许个人、公益和商业使用。商用前欢迎[留言介绍项目](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?title=%E5%95%86%E7%94%A8%E4%BA%A4%E6%B5%81)，完全自愿，无需等待批准。
+把【】里的内容换成你记得的地点和路线，再把这段话发给模型。也可以直接用[华农项目的完整提示词](PROMPT.md)。
 
-| 内容 | 许可与要求 |
-| --- | --- |
-| Blender 脚本与配套模块 | [GPL-3.0-only](LICENSE) · 分发时保留声明，并按 GPLv3 提供相应源码 |
-| 独立工具与网页客户端代码 | [MIT](LICENSE-MIT) · 分发时保留版权与许可声明 |
-| 原版提示词及模板 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) · 署名 KevinYoung-Kw，附原文和许可链接，注明改动 |
-
-各脚本以文件头的 SPDX 标识为准。地图数据来源包括 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。四季封面为项目实渲，SCAU 字标用几何路径绘制，封面中文采用[思源宋体](https://github.com/adobe-fonts/source-han-serif/blob/release/LICENSE.txt)，拆解图采用[思源黑体](https://github.com/adobe-fonts/source-han-sans/blob/release/LICENSE.txt)。第三方素材沿用各自许可。
-
-[网页素材与署名](web/README.md#资料与署名) · [两款独立车模的来源](models/README.md)
+> 我想用 Blender 重建【哪一年的哪所学校】，沿着【从哪里到哪里】再走一遍。我最想看见的是【一个拐角、一间教室，或你记得的某个细节】。请先帮我写一份可以照着做的三维重建提示词。
+>
+> 找同期地图、航拍、街景和校友照片，核对沿途楼距、坡度和树种。写清楚哪些有证据，哪些还得估。挑四处最容易认出学校的地方，按真实尺度用 Python 搭建可编辑的模型。把相机放在当年拍照的位置，对齐门窗、屋檐和地面，再走到背面检查。
+>
+> 按当地花期、树荫和日照安排四季。沿整条路连续试拍，检查树叶闪烁、路面倾斜和穿模。把修改前后的同机位画面、参考资料、工程和脚本一起保留。
 
 </details>

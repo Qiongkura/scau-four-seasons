@@ -6,9 +6,13 @@
 
 ## 建模进度
 
-[首页的分区进度](README.md#建模进度)是统一记录。更新时请在[同一份 README](https://github.com/KevinYoung-Kw/scau-four-seasons/edit/main/README.md) 中同步修改分区、阶段和总分，并在[建模记录](docs/progress/README.md)附上复核依据。每项占 2.5 个百分点，总进度条每格 5%，半格用 `▌`。
+1. **找到要改的楼。** 打开[分区地图](docs/progress/districts/README.md)，记下负责人和[楼栋编号](docs/progress/districts/buildings.csv)。新增楼名时，先查[校舍索引](docs/progress/districts/catalog.csv)和[建筑轮廓](docs/progress/districts/footprints.csv)，看旧楼名、楼号和地址是否指向同一栋楼。
+2. **说明改了什么。** 保留参考资料和前后对照图。只有在整校工程里找到为这栋楼单独建的模型，且位置和楼名都能确认，才在表里记为“专项”（独立模型）。只有通用模型、单间内景或试装图时，请分别写明。整栋验收还需要实拍和复核记录。
+3. **更新统计。** 确认楼名后，从“未配名”一栏移出相应轮廓。附房、场地和存疑的别名[另列](docs/progress/districts/additional.csv)。按[统计方法](docs/progress/districts/README.md#怎么算)重算各区与全校栋数，同步更新片区记录、进度表、首页数字和日期。
 
 ## 完善校园模型
+
+[用代码导出五个独立模型](src/campus/terrain74/README.md#只用代码打开第一个模型) · [只建地形与校道](src/campus/terrain74/README.md#只建地形校道和桥隧) · [重建整校 R74](src/campus/terrain74/README.md#重建整校-r74) · [对照基准检查结果](src/campus/terrain74/README.md#怎么确认建对了)
 
 [发来照片或线索](https://github.com/KevinYoung-Kw/scau-four-seasons/issues/new?template=campus.yml) · [模型和代码提交步骤](CONTRIBUTING.md)
 
@@ -38,4 +42,4 @@
 
 ## 使用与商用
 
-[项目许可和商用说明](README.md#使用与商用) · [网页素材与署名](web/README.md#资料与署名) · [车模来源](models/)
+[商用许可与署名要求](README.md#使用与商用) · [网页素材与署名](web/README.md#资料与署名) · [车模来源](models/)
