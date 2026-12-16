@@ -1,4 +1,4 @@
-# 华农生存100天 · 五山校区初版
+# 华农生存100天 · 五山校区 v0.2.2
 
 从南门牌坊出发。穿过第 100 天的午夜即为通关。游戏在本机运行，不依赖在线地图服务。第一次打开需解压校园网格、植被和地形，推荐使用开启硬件加速的桌面版 Edge 或 Chrome。
 
@@ -32,6 +32,10 @@
 
 ## 现实依据和偏差
 
+v0.2.2 合入 [上游 v1.2.6](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/84f8cc9) 的建模源码，并从 [ea6c3c1 的网页源码包](https://github.com/KevinYoung-Kw/scau-four-seasons/blob/ea6c3c1/wushan-source.zip) 取出 MIT 许可的 `pack_districts.py` 与 `districts.gz`、`districts.json`。六处细节共 94,204 个三角面，分别是[茶山教工住宅](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/84f8cc9/src/districts/chashan)、[教一南立面、教二北窗墙、木材教学实践基地](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/84f8cc9/src/districts/huashan)、[六一运动场东看台和器材室](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/84f8cc9/src/districts/yanshan)。
+
+模型按游戏原有楼层和场地整体调整高度。跑道与看台共用地坪，地图绕开看台和器材室。旧存档中若有人或车恰好落在新增实体内部，继续游戏时会保留身份和电量，移至相邻空地。上游尚未选入网页的华山泳场和莘园立面未加入。生存版保留本地地形、天气和驾驶程序。上游独立骑行版可通过根目录的 `python wushan.py web` 另行构建。
+
 本版使用 [原网页场景 877cb39](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/877cb39/web)、[R60.1 整校底本和室内分场](https://github.com/KevinYoung-Kw/scau-four-seasons/releases/tag/blender-v1.0.0) 及 [R74-J 复建工具](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/2d285f9/src/campus/terrain74)。游戏保留原网页的多数街景、树木和建筑网格，使用完整工程复算的校道高程、局部台基和补充细部。浏览器使用压缩网格和独立的实时材质。
 
 - [南门近景](exterior.md)取自 R60.1 的 76 件构件。教五 A 座补入原工程双斜柱、幕墙框、钢制栏杆与防滑线。模型以原网页基准配准。
@@ -63,6 +67,8 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P web/surv
 
 ~~~sh
 python web/survival/bundle.py
+python -B web/survival/pack_districts.py src/districts --check
+node web/survival/districts-check.cjs
 node web/survival/terrain-check.cjs surface
 node web/survival/paths.cjs
 node web/survival/routes-check.cjs --paths

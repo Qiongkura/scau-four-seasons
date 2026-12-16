@@ -107,7 +107,19 @@ function prepareRoadOpening(packed,groups){
  for(const p of right)d.setInt16(p,6830,true);
  return true;
 }
+function liuyiBlocked(x,y){
+ // East stand and equipment room, adapted from the R74.4 district footprint.
+ // Quantize on the same half-metre cells used by the route builder.
+ if(x> -249&&x< -230&&y>583&&y<714){
+   const a=Math.round(x*2)*.5,b=Math.round(y*2)*.5;
+   if(Math.abs(a+240.85)<6.64&&Math.abs(b-706.30)<5.44)return true;
+   const dx=a+234.2,dy=b-626.657;
+   return Math.abs(dy+.002777*dx)<42.32&&Math.abs(dx-.002777*dy+.075)<3.0;
+ }
+ return false;
+}
 function survivalClear(x,y,land){
+ if(liuyiBlocked(x,y))return false;
  if(x> -371&&x< -322&&y> -88&&y< -25){
    const a=Math.round(x*2)*.5,b=Math.round(y*2)*.5;
    const u=a+354.67+.0254*(b+66.72),v=b+66.72-.0254*(a+354.67);

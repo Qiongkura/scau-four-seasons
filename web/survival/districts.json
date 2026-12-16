@@ -1,0 +1,54 @@
+{
+  "format": "DS01",
+  "terrain": "R74.4",
+  "sites": {
+    "chashan-north": {
+      "name": "茶山教工住宅 · 牌坊对景",
+      "base": 6.31878782398784,
+      "pad": "8c70f840-59f0-46bb-a9aa-939b605e7554",
+      "triangles": 37300,
+      "sha256": "31631700b44e9344dc2f79cff7dc57003bd72359d354d4438f90fc1a52dc5daf",
+      "maxErrorMm": 0.482
+    },
+    "huashan-wood": {
+      "name": "木材教学实践基地南侧",
+      "base": 8.86526906587423,
+      "pad": "371878330",
+      "triangles": 9852,
+      "sha256": "4506ded68f4b6b79b0087c9a450b11b23a5a6c1c0026e23270918bee84432a06",
+      "maxErrorMm": 0.332
+    },
+    "huashan-teach1": {
+      "name": "教一南立面",
+      "base": 9.99905961573933,
+      "pad": "614119192",
+      "triangles": 11392,
+      "sha256": "3e32edf28ba78f36a81b34cd5d0df92f6c3cae5f134b8fd8560910e245321c74",
+      "maxErrorMm": 0.637
+    },
+    "huashan-teach2": {
+      "name": "教二北侧沿街窗墙",
+      "base": 8.8,
+      "pad": "362332924",
+      "triangles": 9916,
+      "sha256": "ad0f24044c0cf6e192faa7948399a8477e123bb56ff5cfa8c5dcc09f7b424ceb",
+      "maxErrorMm": 0.504
+    },
+    "yanshan-liuyi": {
+      "name": "六一运动场东看台与显示屏",
+      "base": 3.1,
+      "pad": "liuyi",
+      "triangles": 18436,
+      "sha256": "069d09cc2d8d7b28a19ae153c24423fa7be8b152882bb7c846389b20aa9578a7",
+      "maxErrorMm": 0.647
+    },
+    "yanshan-store": {
+      "name": "六一运动场东北角器材室",
+      "base": 3.1,
+      "pad": "liuyi",
+      "triangles": 7308,
+      "sha256": "120d3d83049516d1e2427c1386dc9fc5b2f1cad1629c040b7437418a6e83cc81",
+      "maxErrorMm": 0.139
+    }
+  }
+}

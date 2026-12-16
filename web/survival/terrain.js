@@ -108,8 +108,29 @@ function makeTerrain(original, bytes, streetSurface=typeof rideSurface==='functi
     }
     return h;
   }
+  // The oval, poles, painted lines and new east stand share a level slab.
+  // Its original red surface is 16 cm above the model origin.
+  const liuyi={level:3.90};
+  function trackEdge(x,y){
+    return Math.hypot(x+284.75,Math.max(0,Math.abs(y-626.65)-42))-48;
+  }
+  function liuyiWeight(x,y){
+    const stand=Math.max((Math.abs(x+234.28)-3.35)/7,(Math.abs(y-626.66)-42.6)/12);
+    const store=Math.max((Math.abs(x+240.85)-6.9)/9,(Math.abs(y-705.62)-6.5)/10);
+    // More room on the north bank. Finish blending before Ziwei Road.
+    const width=7+13*ease(545,684,y);
+    const track=Math.max((trackEdge(x,y)-.6)/width,(x+236)/10);
+    return 1-ease(0,1,Math.min(track,stand,store));
+  }
   function height(x,y){
     let h=sample(elevation,x,y);
+    // The gate asphalt and coach are one fixed assembly. Keep the later
+    // bridge grading mask from lifting the walking surface under its wheels.
+    if(x> -161&&x< -108&&y> -576&&y< -496){
+      const w=(1-ease(16,26,Math.abs(x+134.44)))*(1-ease(29,40,Math.abs(y+536)));
+      h+=(.13-h)*w;
+    }
+    if(x> -354&&x< -222&&y>528&&y<738)h+=(liuyi.level-h)*liuyiWeight(x,y);
     if(x>499&&x<674&&y> -471&&y< -225)h=fieldLevel(x,y,h,false);
     if(y> -562&&y< -488&&x>619&&x<812){
       const d=Math.max(Math.abs(x-717)-89,Math.abs(y+523)-28);
@@ -179,6 +200,7 @@ function makeTerrain(original, bytes, streetSurface=typeof rideSurface==='functi
   // The original running track, pitches and six courts have flat surfaces
   // and thin painted lines. Keep each set on a single rigid platform.
   function sports(x,y){
+    if(x> -340&&x< -236&&y>536&&y<717)return liuyi.level-.16;
     if(x>505&&x<566&&y> -465&&y< -431)return 20;
     if((x>543&&x<668&&y> -430&&y< -271)||
        (x>566&&x<668&&y> -454&&y< -410)||
@@ -196,6 +218,8 @@ function makeTerrain(original, bytes, streetSurface=typeof rideSurface==='functi
     return h+(20+surface-h)*(1-ease(0,5,court));
   }
   function roadZ(x,y,h){
+    if(x> -336&&x< -233&&y>533&&y<720)
+      h-=.13*(1-ease(-.25,2.5,trackEdge(x,y)));
     if(museum(x,y))h=museumSurface(x,y,sample(elevation,x,y),true);
     if(x> -960&&x< -928&&y> -27.5&&y< -17.5)return h-.028;
     if(x> -362&&x< -320&&y> -94&&y< -62){
@@ -264,9 +288,13 @@ function makeTerrain(original, bytes, streetSurface=typeof rideSurface==='functi
       // touching this edge then agree even at the boundary of a forecourt.
       const x=(a[0]+b[0])*.5*g[5]+g[2],y=(a[1]+b[1])*.5*g[6]+g[3];
       let d=Math.min(Math.max(Math.abs(x-735)-18,Math.abs(y-289)-16),
+                     Math.max(Math.abs(x+234.28)-5,Math.abs(y-626.66)-44),
+                     Math.max(Math.abs(x+240.85)-8,Math.abs(y-705.62)-8),
                      Math.max(Math.abs(x+373)-6,Math.abs(y+101)-5),
                      Math.max(Math.abs(x+942)-19,Math.abs(y+22)-8),
                      Math.max(Math.abs(x+342)-14,Math.abs(y+78)-12));
+      if(y>500&&y<756&&x> -374&&x< -208)
+        d=Math.min(d,Math.abs(trackEdge(x,y))+3);
       if(y< -215&&x> -94&&x<832){
         const main=Math.max(Math.abs(y+483)-8,Math.abs(x-365)-441);
           const pitches=Math.max(Math.abs(y+350)-119,Math.abs(x-585)-78);
@@ -310,7 +338,11 @@ function makeTerrain(original, bytes, streetSurface=typeof rideSurface==='functi
         const col=packed[read+6];
         const pad=kind===0&&sports(tri[0][5],tri[0][6]);
         if(pad&&col!==174&&col!==170&&col!==181&&col!==226){
-          for(const q of tri)q[2]+=pad;
+          // The old running-lane paint was raised 11–14 cm. Keep a small
+          // depth bias on flat markings without moving goal posts or frames.
+          const paint=pad===liuyi.level-.16&&(col===236||col===228)&&
+            tri.every(q=>q[2]>.215&&q[2]<.31);
+          for(const q of tri)q[2]=paint?liuyi.level+(q[2]<.24?.042:q[2]<.29?.016:.024):q[2]+pad;
           emit(...tri);continue;
         }
         const deck=tri.every(q=>q[5]>310.5&&q[5]<556&&Math.abs(q[6]-axisY(q[5]))<7.65&&
@@ -576,6 +608,6 @@ function makeTerrain(original, bytes, streetSurface=typeof rideSurface==='functi
       q.rise=q.count?diff/(q.count+.5):0;
     }
   }
-  return {...original,delta,anchor,height,correct,rigidShift,stairCaps,tree,doors,lift};
+  return {...original,delta,anchor,height,correct,rigidShift,stairCaps,tree,doors,lift,liuyi};
 }
 if(typeof module!=='undefined')module.exports={makeTerrain};

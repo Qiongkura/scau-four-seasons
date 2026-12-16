@@ -123,12 +123,23 @@ function checkProfile(ids){
 function checkSports(bytes,groups){
  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  const paint=new Set([0xbb5842,0xc6634b,0xaf4937,0x689747,0x73a54d,0x6e9d4b,0xad5943,0x538575,0x934d42]);
- let p=0,checked=0,peak=0,rails=0;
+ let p=0,checked=0,peak=0,rails=0,lanes=0,painted=0;
  for(const g of groups){
   const end=p+14*g[0];
   for(;p<end;p+=14){
    if(bytes[p+9]!==0)continue;
    const colour=bytes[p+6]*65536+bytes[p+7]*256+bytes[p+8];
+   if(colour===0xbb5842||colour===0xece9d9){
+     const x=view.getInt16(p,true)*g[5]+g[2],y=view.getInt16(p+2,true)*g[6]+g[3];
+     if(x> -340&&x< -236&&y>536&&y<717){
+       const z=view.getInt16(p+4,true)*g[7]+g[4],gap=z-terrain.height(x,y);
+       if(colour===0xbb5842){
+         assert.ok(Math.abs(gap)<.003,'Liuyi track height');lanes++;
+       }else if(gap<.5){
+         assert.ok(gap>.005&&gap<.055,'Liuyi line height');painted++;
+       }
+     }
+   }
    if(!paint.has(colour)&&colour!==0xb5bbb4)continue;
    const x=view.getInt16(p,true)*g[5]+g[2],y=view.getInt16(p+2,true)*g[6]+g[3],z=view.getInt16(p+4,true)*g[7]+g[4];
    if(colour===0xb5bbb4){
@@ -143,6 +154,8 @@ function checkSports(bytes,groups){
   }
  }
  console.log('Sports surface vertices',checked,'max m',peak.toFixed(3),'bridge rail vertices',rails);
+ assert.ok(lanes===1800&&painted>=4100,'Missing Liuyi lanes or markings');
+ console.log('Liuyi lane and marking vertices',lanes,painted);
  assert.ok(checked>=2400&&peak<.05&&rails>900,'Track, pitch or bridge guardrails');
 }
 if(require.main===module){

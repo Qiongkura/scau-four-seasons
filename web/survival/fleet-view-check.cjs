@@ -199,7 +199,7 @@ for(let i=0;i<doorBays.length;i+=4)data.push(' '+JSON.stringify(doorBays.slice(i
 data.push('];','const fleetEntry='+JSON.stringify(gateHeights)+';','const fleetVacated=[');
 for(let i=0;i<vacated.length;i+=20)data.push(' '+vacated.slice(i,i+20).join(',')+',');
 data.push('];','// END fleet-view-check.cjs');
-const original=fs.readFileSync(target,'utf8');
+const original=fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n');
 const updated=original.replace(/\/\/ BEGIN fleet-view-check\.cjs[\s\S]*?\/\/ END fleet-view-check\.cjs/,data.join('\n'));
 if(process.argv.includes('--write'))fs.writeFileSync(target,updated);
 else assert.ok(original===updated,'Recheck bays with node web/survival/fleet-view-check.cjs --write');

@@ -94,6 +94,7 @@ const campusGame=(()=>{
    s=fresh?expedition(crypto.getRandomValues(new Uint32Array(1))[0]):existing;
    setupJourney(s);
    setupFleet(s,land);
+   if(!fresh)recoverLiuyiSave(s,land);
    renderer.parkFleet(s.fleet,s.rider);
    ride=s.vehicle?createVehicle(s.vehicle):null;
    goalKey='';eyeHeight=null;manualPin=s.manualPin??!!s.heading;rerouteAt=0;

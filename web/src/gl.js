@@ -619,13 +619,18 @@ async function openWorld(canvas,environment=null){
   gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride*4,offset*4);if(inst)gl.vertexAttribDivisor(i,1)
  }
  const meshes=[];let dial=null;
- async function decode(id,level){
-  const bytes=expandCells(await unpack(id)),len=new DataView(bytes).getUint32(0,true);
-  const groups=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,len)));
-  let packed=new Uint8Array(bytes,4+len);
-  if(id==='pond')petalNormals(packed,groups);
-  if(id==='blue')bikeNormals(packed);
-  if(terrain)packed=environment.geometry(terrain,id,packed,groups);
+ async function decode(id,level,custom){
+  const raw=await unpack(id);
+  let packed,groups;
+  if(custom)({packed,groups}=custom(raw));
+  else{
+    const bytes=expandCells(raw),len=new DataView(bytes).getUint32(0,true);
+    groups=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,len)));
+    packed=new Uint8Array(bytes,4+len);
+    if(id==='pond')petalNormals(packed,groups);
+    if(id==='blue')bikeNormals(packed);
+    if(terrain)packed=environment.geometry(terrain,id,packed,groups);
+  }
   let vao=gl.createVertexArray();gl.bindVertexArray(vao);
   if(id==="blue"){let at=setDigits(packed,940);dial={at,vbo:send(packed),last:940}}else send(packed);
   for(let [a,n,t,o]of [[0,3,gl.SHORT,0],[1,4,gl.UNSIGNED_BYTE,6],[2,3,gl.BYTE,10]]){
@@ -650,6 +655,7 @@ async function openWorld(canvas,environment=null){
  for(let [i,id]of ['ground','built','fine','pond','walls','shore','life'].entries())await decode(id,i);
  for(const id of ['urban','urban_near','streets','blue'])if(document.getElementById(id))await decode(id,id=='blue'?-1:id=='urban_near'?2:1);
  if(environment){
+   if(environment.districts)await decode('districts',2,environment.districts);
    for(const {data,center,r} of environment.extras(terrain)){
      const vao=gl.createVertexArray();
      gl.bindVertexArray(vao);send(data);

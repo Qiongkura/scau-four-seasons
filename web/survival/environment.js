@@ -11,6 +11,7 @@ function campusEnvironment(){
        return {...land,delta:()=>0,correct:(id,b)=>b};
      }
      const terrain=makeTerrain(land,await unpack('terrain'));
+     if(document.getElementById('districts'))env.districts=raw=>survivalDistricts(raw,districtManifest,terrain);
      if(typeof createFleetView==='function')env.fleet=createFleetView(terrain);
      if(typeof campusLights==='function')env.lights=campusLights();
      return terrain;

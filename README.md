@@ -1,3 +1,13 @@
+# 华农生存100天
+
+这个分支将《华农生存100天》与 [华农四季数字校园 v1.2.6](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/84f8cc9) 合并。游戏从五山校区南门出发，载具按局停放。走到车旁按 R 上车，按 M 找车或查路线，按 J 查看任务。
+
+在仓库根目录运行 `python web/survival/bundle.py`，用 Edge 或 Chrome 打开 `web/dist/scau-100.html` 即可离线游玩。游戏包含 FABDEM 改编地形，限非商业使用。详见[玩法、模型来源与复建说明](web/survival/README.md)。
+
+下方保留上游的项目介绍。上游的在线骑行入口与本分支的生存游戏分别构建。
+
+---
+
 <p align="center">
   <picture id="华农四季数字校园">
     <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.jpg">

@@ -4,7 +4,7 @@ from pathlib import Path
 import sys, json, base64
 ROOT=Path(__file__).resolve().parent
 WEB=ROOT.parent
-VERSION='0.2.1'
+VERSION='0.2.2'
 sys.path.insert(0,str(WEB))
 from build import read, encode, LAYERS, constant
 def local(name):
@@ -17,12 +17,14 @@ def build():
     js=[read(p+'.js') for p in parts]
     assets=[bank(k,encode(v)) for k,v in LAYERS.items() if k not in ('tune','guideMap') and not (lab and k=='blue')]
     assets.append(bank('twigTex',base64.b64encode((ROOT/'sprig.webp').read_bytes()).decode()))
-    for k in (['terrain'] if lab else ['terrain','paths'])+['exterior','rooms','qilin']:
+    for k in (['terrain'] if lab else ['terrain','paths'])+['exterior','rooms','qilin','districts']:
         file=ROOT/(k+'.gz')
         if k in ('exterior','rooms') and not file.exists():continue
         if not lab or file.exists():
             assets.append(bank(k,base64.b64encode(file.read_bytes()).decode()))
     js.append(constant('roadSource',json.loads(read('network.json'))))
+    js.append(constant('districtManifest',json.loads(local('districts.json'))))
+    js.append(local('districts.js'))
     for p in ['routes','terrain','streetfit','fleet-view','exterior','forecourt','room-design','rooms','interior','lights','environment']:
         if p=='exterior' and not (ROOT/'exterior.js').exists():continue
         if lab and not (ROOT/(p+'.js')).exists():continue
