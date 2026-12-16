@@ -63,14 +63,16 @@ def build():
     bank = "".join(f'<script id="{key}" type="application/octet-stream">{encode(file)}</script>'
                    for key, file in LAYERS.items())
     engine = "\n".join(read(name + ".js") for name in (
-        "decoder", "nav", "sun", "sprigs", "post", "markers", "petal", "bicycle", "clock", "gl"))
+        "decoder", "nav", "sun", "sprigs", "post", "markers", "petal", "bicycle", "clock", "network", "gl"))
     controls = "\n".join([
         read("profile.js"), constant("roadSpawns", json.loads(read("roads.json"))),
-        constant("customize", config), read("ride.js"), read("visits.js"), read("navigation.js")
+        constant("customize", config), constant("roadSource", json.loads(read("network.json"))),
+        "const campusRoads=buildRoadNetwork(roadSource);", read("ride.js"), read("roadmap.js"),
+        read("visits.js"), read("navigation.js")
     ])
     script = constant("reel", places) + engine + "\n" + read("main.js").replace("/*CAMERAS*/", controls)
     notice = (ROOT.parent / "LICENSE-MIT").read_text(encoding="utf-8")
-    page = (read("scene.html").replace("/*CSS*/", read("style.css") + read("ride.css"))
+    page = (read("scene.html").replace("/*CSS*/", read("style.css") + read("ride.css") + read("roadmap.css"))
             .replace("<!--RIDING-->", read("ride.html"))
             .replace("<!--PACK-->", f"<!-- Web client code\n{notice} -->\n" + bank)
             .replace("/*JS*/", script))

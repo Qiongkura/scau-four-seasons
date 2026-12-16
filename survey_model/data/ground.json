@@ -1,0 +1,14 @@
+{
+  "source": "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/N20E110-N30E120_FABDEM_V1-2.zip",
+  "window": [
+    1206,
+    2977,
+    1336,
+    3060
+  ],
+  "north": 23.173194444444444,
+  "west": 113.33486111111111,
+  "dx": 0.0002777777777777778,
+  "dy": 0.0002777777777777778,
+  "sha256": "af793cb461a52eaaf120fd2e9415a4ca750794c3f25c0bc5c68a0d2d73da04cd"
+}

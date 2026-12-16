@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: MIT */
+#roadOpen{padding:7px 13px 7px 10px;border-radius:24px;background:#113932e8;color:#b5f2e2;font-size:13px;gap:6px;border:1px solid #b6f9eb66}
+#roadOpen i,#roadOpen svg{width:16px;height:16px}
+#roadDialog{width:min(1000px,95vw);max-width:none;max-height:94dvh;margin:auto;padding:0;color:#f9faf2;background:#122922;border:1px solid #819d9366;border-radius:20px;overscroll-behavior:contain;box-shadow:0 24px 70px #051f1a80}
+#roadDialog::backdrop{background:#0519179e;backdrop-filter:blur(5px)}
+#roadDialog header,#roadControls,#roadDialog footer{position:static;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;flex-wrap:wrap}
+#roadTitle{margin:0;font-size:21px}
+#roadLayers,#roadZoom{display:flex;gap:3px;background:#071b18bf;padding:4px;border-radius:24px}
+#roadLayers button,#roadControls button{font-size:13px;padding:7px 14px;border-radius:18px}
+#roadLayers button[aria-pressed=true]{background:#b7ecdc;color:#12392e}
+#roadClose,#roadZoom button{width:34px;height:34px;border-radius:50%;background:#ffffff16}
+#roadView{position:relative;height:clamp(180px,59dvh,610px);overflow:hidden}
+#roadCanvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#roadCanvas:active{cursor:grabbing}
+#roadZoom{position:absolute;right:14px;top:14px;flex-direction:column;font-size:21px}
+#roadLegend:not([hidden]){display:flex;gap:13px;background:#102a24dc;padding:7px 10px;border-radius:16px;font-size:12px;position:absolute;right:12px;bottom:10px;pointer-events:none}
+#roadLegend span:before{content:"";display:inline-block;width:16px;height:4px;background:#7edcc9;border-radius:3px;vertical-align:middle;margin-right:5px}
+#roadLegend span+span:before{background:#f9d78e}
+#roadLegend span:last-child:before{background:#ffad71}
+#roadControls{justify-content:flex-start}
+#roadControls button{background:#ffffff14}
+#roadControls label{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;accent-color:#a8e9d6}
+#roadControls #showIssues{margin-left:0;color:#ffa9ac;accent-color:#ff8892}
+#roadDialog footer{color:#bdd3c9;padding-top:0;font-size:12px;gap:3px}
+#roadDialog a{color:inherit}
+@media(max-width:650px),(max-height:540px){
+ #roadOpen{padding:5px 9px;font-size:11px}
+ #roadDialog header,#roadControls,#roadDialog footer{gap:5px;padding:9px}
+ #roadLayers button,#roadControls button{padding:6px 8px;font-size:12px}
+ #roadTitle{font-size:16px}
+ #roadZoom{top:8px;right:8px}
+ #roadLegend:not([hidden]){font-size:10px;gap:6px;right:5px}
+ #roadLegend span:before{width:10px;margin-right:3px}
+ #roadView{height:50dvh}
+ #roadDialog footer{padding-top:0;font-size:10px}
+}
+@media(max-height:540px){#roadView{height:45dvh}#roadOpen{position:absolute;left:85px;top:0}}

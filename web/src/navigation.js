@@ -150,7 +150,7 @@ canv.addEventListener('wheel',e=>{
 canv.oncontextmenu=e=>e.preventDefault();
 canv.ondblclick=()=>{document.body.classList.remove('clear');zoom(.61)};
 document.onkeydown=e=>{
- if(dialog.open||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(dialog.open||$('roadDialog').open||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key=='Escape'){releaseMotion();panelSun(false);document.body.classList.remove('clear');if(mode)request();return}
  if(e.target.tagName=='INPUT'&&!$('solar').hidden)return;
  if(!rig){

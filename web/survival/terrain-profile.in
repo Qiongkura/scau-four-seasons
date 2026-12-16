@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五山校区 · 南门至芷园高程对照</title>
+<style>
+:root{--paper:#f4f5f0;--ink:#152f2d;--muted:#516765;--line:#dbe4e0;--green:#00685c;--blue:#245da7;--rust:#ac5315}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1100px;margin:auto;padding:30px 28px 54px}a{color:var(--green);text-underline-offset:3px}
+nav,.top,.legend,.controls,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:19px;border-bottom:1px solid #c9d4cf;font-size:13px}nav b{letter-spacing:.12em}.links a{padding:6px 14px;background:white;border-radius:8px;text-decoration:none;border:1px solid #cedbd4;font-weight:bold}.links a:first-child{color:white;background:var(--green);border-color:var(--green)}
+.links a:hover{box-shadow:0 0 0 3px #7fb1a355}h1{font-size:clamp(28px,4vw,42px);line-height:1.32;margin:26px 0 10px;letter-spacing:-.025em}p{margin:0;color:var(--muted)}.intro{max-width:900px;margin-bottom:23px}.intro strong{color:#794100}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:21px 25px;margin:18px 0}h2{font-size:19px;margin:0}small{font-size:13px;color:var(--muted)}button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid #d28a32;outline-offset:3px}.tabs{background:#eaf0ed;padding:4px;border-radius:9px}.tabs button{border-radius:6px;padding:5px 15px;font-size:14px;font-weight:600}.tabs [aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #0a382b26}
+.reading{display:grid;grid-template-columns:1.16fr 1fr 1fr 1fr;gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.reading div{padding-left:18px;border-left:1px solid var(--line)}.reading div:first-child{padding-left:0;border:0}.reading span{display:block;font-size:13px}.reading b{font:650 clamp(21px,3vw,29px)/1.42 system-ui,sans-serif;letter-spacing:-.04em}.reading i{font-style:normal;margin-left:6px;font-size:13px}.g{color:var(--green)}.f{color:var(--blue)}.d{color:var(--rust)}
+.reading .g span:before,.reading .f span:before,.reading .d span:before{content:"";display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:6px}.reading .f span:before{border-top-style:dashed}.reading .d span:before{border-top-style:dotted}
+#chart{display:block;width:100%;height:290px;touch-action:pan-y;cursor:crosshair;overflow:visible}#chart text{font-size:12px;fill:#506563;font-family:inherit}#chart .band{font-weight:bold;fill:#355954}.controls{font-size:13px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}.controls button{color:var(--green);font-weight:bold;padding:2px 0}.controls span{display:flex;gap:14px;flex-wrap:wrap}.scroll{overflow:auto;margin-top:11px}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #e7edea;padding:8px}th{font-size:12px;color:var(--muted);font-weight:500}th:first-child,td:first-child{text-align:left;padding-left:10px}td button{padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b3c9bf}tbody tr{cursor:pointer}tbody tr[data-selected],tbody tr:hover{background:#eff7f4}td.g{font-weight:bold}
+ol{margin:9px 0 0;padding-left:22px}li{margin-top:5px}#method{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:14px}#method h2{margin-bottom:10px}#method p+p{margin-top:8px}footer{font-size:13px;color:var(--muted);padding:5px}footer p{margin:5px 0}
+@media(max-width:690px){main{padding:15px 13px 32px}section{padding:16px 13px;border-radius:12px}.reading{grid-template-columns:1fr 1fr;gap:9px 0}.reading div:nth-child(odd){padding-left:0;border:0}.reading div{padding-left:12px}.links{gap:8px}.links a{padding:5px 11px}#chart{height:254px}.top{gap:7px}.top h2{font-size:17px}.tabs button{padding:4px 12px}#method{grid-template-columns:1fr;gap:16px}td:first-child,th:first-child{position:sticky;left:0;background:#f7faf9}.intro{font-size:14px}nav{padding-bottom:13px}h1{margin-top:19px}.controls{gap:5px}}@media print{.tabs,.links,.controls button{display:none}main{padding:0}section{break-inside:avoid}body{background:white}.scroll{overflow:visible}td,th{padding:4px}}
+#shift tr{cursor:default}#shift tr:hover{background:none}#extremes{margin-top:6px;font-size:14px}
+@media(max-width:690px){td button{max-width:125px;text-align:left;white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>华南农业大学　/　五山校区</b><div class="links"><a href="Wushan-Zijing.kml" download>下载 Google Earth 路线 ↓</a><a href="Wushan-Zijing.csv" download>下载 CSV ↓</a></div></nav>
+<h1>从南门到芷园的高程变化</h1>
+<p class="intro">沿岳洲路进校，转入紫荆路，经过综合体育馆和紫荆桥，到芷园南侧。<strong>游戏桥顶比南门高约 30.55 米</strong>，按至少 30 米的建模要求设计。两套公开地形数据都无法单独测出桥面高度，实际高差仍待核实。</p>
+<section aria-label="交互式高程图">
+<div class="top"><div><h2>以南门为零点</h2><small id="route"></small></div><div class="tabs" aria-label="选择路幅"><button aria-pressed="true">南幅</button><button aria-pressed="false">北幅</button></div></div>
+<div class="reading">
+ <div><span id="station">模型桥顶</span><b id="km"></b><i>米</i></div>
+ <div class="g"><span>游戏路面</span><b id="game"></b><i>米</i></div>
+ <div class="f"><span>FABDEM 地面</span><b id="fab"></b><i>米</i></div>
+ <div class="d"><span>GEDTM30 地面</span><b id="ged"></b><i>米</i></div>
+</div>
+<svg id="chart" role="slider" tabindex="0" aria-label="依行进里程查看各点高差" aria-valuemin="0"></svg>
+<div class="controls"><div>移动指针、点按图表或用方向键查看高差</div><span><span id="coords"></span><button id="reset">回到桥顶</button></span></div>
+</section>
+<section>
+<div class="top"><h2>沿途高程表</h2><small>单位为米 · 选择地点可定位到图上</small></div>
+<p id="extremes"></p>
+<div class="scroll"><table>
+<thead><tr><th>地点</th><th>里程</th><th>游戏高差</th><th>FABDEM 高差</th><th>GEDTM30 高差</th><th>FABDEM 源高程</th><th>GEDTM30 源高程</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<small>高差按各自数据的南门读数扣除。表内各行按里程排序，标明两种栅格各自最高和最低的采样点。保留三位小数供核算，实际测量精度远低于此。</small>
+</section>
+<section>
+<h2>体育馆地块和桥面</h2>
+<p>华农总务部的<a href="https://gf.gzggzy.cn/gz1/M00/0C/A1/CsUnsV_PJw-AHmMEAA0zunMcmpU815.pdf#page=7">体育馆勘察设计任务书第 7 页</a>记载，紧邻紫荆路的地块东西长约 440 米，西低东高，高差达 13.57 米。<a href="https://www.archiposition.com/items/9628ce9147">设计院的项目图文</a>给出约 13 米，<a href="https://static.nfnews.com/content/202407/14/c9076747.html">南方+ 的照片</a>可见上桥方向的长坡。场地边界、牌坊与桥顶分属不同位置，不能把场地高差直接加到桥顶坐标的地面读数上。</p>
+<p>图中游戏曲线在桥顶前持续攀升，向东一路下降至芷园方向。真实桥顶相对于南门的高度仍需同一高程基准下的两处路面数据或桥梁纵断面图。<a href="changes.html">查看两版实机坡形</a></p>
+</section>
+<section>
+<h2>定位偏移会改变多少</h2>
+<p>把南门与模型桥顶的平面坐标同时向相同方向移动，每 0.5 米测试一次，分别搜索半径 20 米和 40 米的圆内位置。下表是重新读取地形后两点的高差范围。它只反映位置选择的影响，不能当作实测误差或桥面高度的上下限。</p>
+<div class="scroll"><table>
+<thead><tr><th>平移半径</th><th>FABDEM 高差范围</th><th>GEDTM30 高差范围</th></tr></thead>
+<tbody id="shift"></tbody></table></div>
+<small>FABDEM 的坐标指向采样点，GEDTM30 的坐标指向像元边缘，读取时已转到像元中心。两份校区裁剪都没有缺失值。</small>
+</section>
+<section id="method">
+<div><h2>在 Google Earth Pro 中核对</h2>
+<ol><li>打开 <a href="Wushan-Zijing.kml">Wushan-Zijing.kml</a>，启用地形图层。</li>
+<li>展开左侧“位置”里的路线组，单独选中一条路径，用“修改”菜单中的“显示海拔剖面图”。</li>
+<li>把鼠标移到南门，再移到桥顶里程附近，用两处读数相减。南幅约 617 米，北幅约 625 米。可按上图经纬度核对同一位置。</li></ol>
+<p>文件只含贴地路径，未写入任何高度。Google Earth 显示自带的地形数据，图中的三条曲线均未使用 Google Earth 读数。参见 <a href="https://support.google.com/earth/answer/148134?hl=zh-Hans">Google 地球帮助</a>。</p></div>
+<div><h2>读数为什么不同</h2>
+<p>FABDEM 与 GEDTM30 的格网间距约 30 米。高架桥与下穿道路在同一平面坐标上可能相距数米，地形栅格在该点只能给出一个高程。地面、桥面和楼顶应分别核实。</p>
+<p>两幅路线都从南门同一点向东读取，方向仅供比较。按项目局部道路折线累计平面里程。WGS84 经度约为 113.353 + X ÷ 102400，纬度约为 23.160 + Y ÷ 110750。X 向东、Y 向北，单位为米。</p>
+<p>道路约每 2 米取一点，另保留道路拐点和地标。公开栅格按像元中心做双线性插值，游戏路面按当前移动高度采样。显示的小数位仅方便比较，不代表测量精度。</p></div>
+</section>
+<footer>
+<p>两套数据的公开说明均采用 EGM2008 高程基准，见 <a href="https://github.com/openlandmap/GEDTM30/releases">GEDTM30 发布记录</a>和 <a href="https://www.mdpi.com/2072-4292/18/10/1511">FABDEM V1.2 数据对比表</a>。本页仅计算各数据内部的高度差，同一常数偏移会在相减时抵消。</p>
+<p>路线源自项目 <a href="https://github.com/KevinYoung-Kw/scau-four-seasons">SCAU Four Seasons</a> 中的 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>道路数据，ODbL 1.0。<span id="ways"></span></p>
+<p><a href="https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn">FABDEM V1-2</a> 由 University of Bristol 的 Neal、Hawker 等提供。含其高程改编的表格与曲线按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 共享，仅限非商业使用。<a href="https://zenodo.org/records/15689805">GEDTM30 v1.1</a> 由 Ho、Hengl 与 OpenGeoHub 提供，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。两者均使用五山裁剪数据。</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/*ROUTES*/;
+const $=id=>document.getElementById(id),chart=$('chart'),buttons=[...document.querySelectorAll('.tabs button')];
+const colors=['#00685c','#245da7','#ac5315'];
+let active=0,pos=0,x,y,rows,max;
+function num(n){return n.toFixed(2)}
+function nearest(v){
+ let l=0,h=rows.length-1;
+ while(l<h){const m=(l+h)>>1;if(rows[m][0]<v)l=m+1;else h=m}
+ return l>0&&v-rows[l-1][0]<rows[l][0]-v?l-1:l;
+}
+function element(tag,attrs,text){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+ if(text!==undefined)e.textContent=text;chart.append(e);return e;
+}
+function focusAt(index){
+ pos=Math.max(0,Math.min(index,rows.length-1));
+ const q=rows[pos],place=q[10]||'距南门';
+ $('station').textContent=place;
+ $('km').textContent=q[0].toFixed(1);
+ for(let j=0;j<3;j++){
+   $((['game','fab','ged'])[j]).textContent=num(q[j+1]);
+   $('pt'+j).setAttribute('cx',x(q[0]));$('pt'+j).setAttribute('cy',y(q[j+1]));
+ }
+ $('cursor').setAttribute('x1',x(q[0]));$('cursor').setAttribute('x2',x(q[0]));
+ $('coords').textContent=q[6].toFixed(6)+'° E　'+q[7].toFixed(6)+'° N';
+ chart.setAttribute('aria-valuenow',q[0]);chart.setAttribute('aria-valuetext',place+'，里程 '+q[0]+' 米，游戏高差 '+num(q[1])+' 米，FABDEM '+num(q[2])+' 米，GEDTM30 '+num(q[3])+' 米');
+ for(const tr of $('rows').children)tr.toggleAttribute('data-selected',+tr.dataset.idx===pos);
+}
+function plot(){
+ const w=chart.clientWidth,h=chart.clientHeight,l=w<520?27:37,r=w-14,b=h-32,t=27;
+ chart.replaceChildren();
+ x=a=>l+(r-l)*a/max;y=a=>t+(b-t)*(35-a)/38;
+ const band=rows.filter(q=>q[10]==='西桥头'||q[10]==='东桥头').map(q=>x(q[0]));
+ element('rect',{x:band[0],y:t,width:band[1]-band[0],height:b-t,fill:'#eaf3ee'});
+ element('text',{x:(band[0]+band[1])/2,y:18,'text-anchor':'middle',class:'band'},'紫荆桥');
+ element('text',{x:l,y:18,'text-anchor':'start'},'高差 / 米');
+ for(let i=0;i<=30;i+=10){
+   element('line',{x1:l,x2:r,y1:y(i),y2:y(i),stroke:i?'#dce6e0':'#aebfb8'});
+   element('text',{x:l-8,y:y(i)+4,'text-anchor':'end'},i);
+ }
+ for(let i=0;x(i)<r-68;i+=w<650?200:100)
+   element('text',{x:x(i),y:h-8,'text-anchor':'middle'},i);
+ element('text',{x:r,y:h-8,'text-anchor':'end'},'里程 / 米');
+ for(const j of [1,2,0]){
+   const path=rows.map((q,i)=>(i?'L':'M')+num(x(q[0]))+' '+num(y(q[j+1]))).join(' ');
+   if(j===0)element('path',{d:path+'L'+r+' '+y(0)+'L'+l+' '+y(0)+'Z',fill:'#00685c',opacity:'.04'});
+   element('path',{d:path,stroke:colors[j],'stroke-width':j===0?3:2.4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':['none','7 4','1 4'][j]});
+ }
+ element('line',{id:'cursor',y1:t,y2:b,stroke:'#57716a','stroke-width':'1.25'});
+ for(let i=0;i<3;i++)element('circle',{id:'pt'+i,r:5,fill:colors[i],stroke:'white','stroke-width':2});
+ function pick(ev){
+   const value=(ev.clientX-chart.getBoundingClientRect().left-l)/(r-l)*max;
+   focusAt(nearest(value));
+ }
+ chart.onpointermove=pick;chart.onpointerdown=pick;
+ focusAt(pos);
+}
+function change(index){
+ active=index;const set=data[active];rows=set.rows;max=rows.at(-1)[0];pos=set.peak;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
+ $('route').textContent='紫荆路'+set.name+' · 全长 '+max.toFixed(1)+' 米 · '+rows.length+' 个采样点';
+ $('ways').textContent='当前路径的 OSM 路段编号为 '+set.ids.join('、')+'。';
+ chart.setAttribute('aria-valuemax',max);
+ const marks=rows.map(q=>q[10]);
+ const high=[];
+ ['FABDEM','GEDTM30'].forEach((src,k)=>{
+  const vals=rows.map(q=>q[4+k]),hi=vals.indexOf(Math.max(...vals)),lo=vals.indexOf(Math.min(...vals));
+  marks[hi]+=(marks[hi]?' · ':'')+src+' 最高点';
+  marks[lo]+=(marks[lo]?' · ':'')+src+' 最低点';
+  high.push(src+' 在 '+Math.round(rows[hi][0])+' 米处高出南门 '+num(rows[hi][2+k])+' 米');
+ });
+ $('extremes').textContent='模型桥顶所在位置与公开地形的最高点不同。'+high.join('，')+'。';
+ $('shift').innerHTML=set.offsets.map(o=>'<tr><td>'+o[0]+' 米</td><td>'+num(o[1])+' 至 '+num(o[2])+' 米</td><td>'+num(o[3])+' 至 '+num(o[4])+' 米</td></tr>').join('');
+ $('rows').replaceChildren();
+ rows.forEach((q,i)=>{
+  if(!marks[i])return;
+  const tr=document.createElement('tr');tr.dataset.idx=i;
+  tr.innerHTML='<td><button>'+marks[i]+'</button></td>'+q.slice(0,6).map((v,k)=>'<td class="'+(['','g','f','d','',''][k])+'">'+(k?v.toFixed(3):v.toFixed(1))+'</td>').join('');
+  tr.onclick=()=>{focusAt(i);if(chart.getBoundingClientRect().top<0)chart.scrollIntoView({block:'center'})};
+  $('rows').append(tr);
+ });
+ plot();
+}
+chart.onkeydown=e=>{
+ const keys={ArrowRight:pos+1,ArrowLeft:pos-1,Home:0,End:rows.length-1,PageDown:pos+10,PageUp:pos-10};
+ if(Object.hasOwn(keys,e.key)){e.preventDefault();focusAt(keys[e.key])}
+};
+buttons.forEach((b,i)=>b.onclick=()=>change(i));
+$('reset').onclick=()=>focusAt(data[active].peak);
+window.addEventListener('resize',plot);
+change(0);
+</script>
+</body>
+</html>

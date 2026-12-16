@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>华农牌坊 · 同机位对照</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f0;color:#193c37;margin:0;font-family:system-ui,'Microsoft YaHei',sans-serif}
+main{width:min(1460px,94%);margin:auto;padding:24px 0}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}h1{font-size:clamp(22px,2vw,32px);margin:0}
+p,footer{font-size:14px;color:#526761;margin:6px 0;line-height:1.65}
+a{color:#1a5c50;text-underline-offset:4px}button{border:1px solid #b5c3b9;border-radius:20px;padding:8px 16px;color:inherit;background:transparent;font-size:14px;cursor:pointer}
+button[aria-pressed=true]{background:#174539;color:white}
+figure{margin:18px 0 10px;position:relative;aspect-ratio:1365/785;overflow:hidden;--split:50%;background:#e1e2d8}
+img{position:absolute;width:100%;height:100%;pointer-events:none}
+#web{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#bar{background:white;width:2px;position:absolute;left:var(--split);height:100%;box-shadow:0 0 6px #0006;transform:translateX(-50%);pointer-events:none}
+#bar:after{content:'↔';display:grid;place-items:center;background:white;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;font-size:23px}
+input{position:absolute;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+figure:focus-within{outline:3px solid #dc982e}
+span{position:absolute;top:14px;left:14px;background:#102d29d9;color:#fff;padding:6px 12px;border-radius:5px;font-size:13px}
+#right{left:auto;right:14px}
+</style>
+<main>
+<header><div><h1>华农牌坊 · 同机位对照</h1><p>春季　09:20　向北偏东约 14°　｜　拖动分隔线，或按左右方向键比较</p></div>
+<nav><button data-value="100">原网页</button><button data-value="50">左右对照</button><button data-value="0">Blender</button></nav></header>
+<figure id="frame">
+<img src="web-close.png" alt="Blender Cycles 透视渲染">
+<img src="reference-560.png" id="web" alt="网页引擎实渲">
+<span id="left">WebGL</span><span id="right">Blender · Cycles</span>
+<div id="bar"></div><input type="range" aria-label="左侧网页所占比例" min="0" max="100" step=".1" value="50">
+</figure>
+<footer><div>两张图来自各自的渲染器。注意看柱面明暗、门下路面、树影和花枝。</div>
+<nav><a href="reference-560.png">网页原图</a>　<a href="web-close.png">Blender 原图</a>　<a href="Wushan-Web-HD.blend">打开工程</a></nav></footer>
+</main>
+<script>
+const slider=document.querySelector('input'),buttons=document.querySelectorAll('button');
+function split(n){
+ slider.value=n;
+ document.querySelector('figure').style.setProperty('--split',n+'%');
+ document.getElementById('bar').hidden=n===0||n===100;
+ document.getElementById('left').hidden=n<15;
+ document.getElementById('right').hidden=n>80;
+ for(const b of buttons)b.setAttribute('aria-pressed',n===+b.dataset.value);
+}
+slider.oninput=()=>split(+slider.value);
+for(const b of buttons)b.onclick=()=>split(+b.dataset.value);
+split(50);
+</script></html>

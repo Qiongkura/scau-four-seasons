@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>茶山牌坊 · 同机位对照</title>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;color:#e5ecdf;background:#101d1b;font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif}
+ main{width:min(1440px,94vw,calc(165vh - 282px));min-width:min(94vw,680px);margin:2.5vh auto}
+ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+ h1{font-size:clamp(20px,2.3vw,31px);letter-spacing:.04em;font-weight:600;margin:0}
+ nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+ button{border:none;cursor:pointer;font:inherit;font-size:14px;color:#b6c8c0;background:transparent;padding:6px 12px;border-radius:6px}
+ button:hover{background:#253b34}
+ button[aria-pressed=true]{background:#d4e9d0;color:#183229}
+ figure{position:relative;margin:0;aspect-ratio:12/7;overflow:hidden;isolation:isolate;border-radius:9px;background:#20342d;--s:50%}
+ img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;user-select:none;pointer-events:none}
+ #top{clip-path:inset(0 calc(100% - var(--s)) 0 0)}
+ label{user-select:none;pointer-events:none;position:absolute;top:14px;left:14px;font-weight:500;background:#0b1716d6;color:#fff;border:1px solid #ffffff2b;border-radius:6px;padding:4px 11px}
+ label:last-of-type{left:auto;right:14px}
+ #divider{position:absolute;inset:0 auto 0 var(--s);width:2px;transform:translateX(-50%);background:#fff;pointer-events:none}
+ #divider:after{content:"‹  ›";white-space:pre;position:absolute;left:50%;top:50%;display:grid;place-items:center;transform:translate(-50%,-50%);background:#f9fcf7;box-shadow:0 1px 10px #0004;border-radius:50%;width:39px;height:39px;font:600 21px/1 Arial;color:#203833}
+ input{cursor:ew-resize;position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0}
+ figure:focus-within{outline:3px solid #d9b981}
+ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;color:#b1c5ba;font-size:14px;margin:12px 0}
+ footer p{margin:0}
+ small{color:#8da79d;font-size:12px}
+ a{color:inherit}
+ @media(max-width:620px){main{width:94vw}button{font-size:13px;padding:5px 6px}nav{gap:2px}label{font-size:12px;top:7px;left:7px;padding:2px 7px}label:last-of-type{right:7px}footer{font-size:13px}}
+</style>
+<main>
+ <header><h1>茶山牌坊 · 同机位对照</h1><nav aria-label="选择视角"></nav></header>
+ <figure>
+  <img id="bottom" alt="精细模型"><img id="top" alt="原网页模型">
+  <label>网页原模型</label><label>%%SOURCE%% · 精细版</label>
+  <div id="divider"></div>
+  <input aria-label="拖动分隔线对比同机位画面" type="range" min="0" max="100" value="50" step=".2">
+ </figure>
+ <footer><p>左右拖动分隔线查看细节，也可用方向键调整。</p><p>入口区域三角面数由 %%OLD%% 增至 %%COUNT%%</p></footer>
+ <small>两侧均为游戏引擎画面，共用地形、光照和相机。模型来自 <a href="https://github.com/KevinYoung-Kw/scau-four-seasons">KevinYoung-Kw / scau-four-seasons</a>，地图数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>。</small>
+</main>
+<script>
+ const views=%%VIEWS%%;
+ const nav=document.querySelector('nav'),figure=document.querySelector('figure'),slider=document.querySelector('input');
+ for(const [name,pose,base,fine] of views){
+   const b=document.createElement('button');
+   b.textContent=name;
+   b.onclick=()=>{
+     for(const button of nav.children)button.setAttribute('aria-pressed',String(button===b));
+     document.getElementById('top').src=base;
+     document.getElementById('bottom').src=fine;
+   };
+   nav.appendChild(b);
+ }
+ slider.oninput=()=>figure.style.setProperty('--s',slider.value+'%');
+ nav.firstChild.click();
+</script>
+</html>

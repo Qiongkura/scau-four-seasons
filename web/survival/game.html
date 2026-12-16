@@ -1,0 +1,42 @@
+<main id="app">
+ <canvas id="world"></canvas><canvas id="inside" hidden></canvas>
+ <div id="cover">
+   <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 32V12M17 23Q3 23 3 8q14 0 14 15Zm0 4q14 0 14-15-14 0-14 15ZM17 15q-9-7 0-13 9 6 0 13Z"/></svg>五山校区 <i></i> 生存探索</div>
+   <section class="title">
+    <div id="edition">v{VERSION}　·　校园寻车</div>
+    <h1>华农生存<br><em>100</em>天</h1>
+    <p id="intro">在南门找辆车，走到车旁按 <kbd>R</kbd> 骑行。</p>
+    <div class="actions"><button id="new" class="gold" data-do="new" disabled>正在铺设校园…</button><button id="continue" class="gold" data-do="continue" hidden></button><button data-do="help" class="plain">生存手册</button></div>
+    <small id="status" role="status"></small>
+   </section>
+   <footer>五山 · 广州　 /　公开地理数据与实景照片建模</footer>
+ </div>
+ <div id="hud" hidden>
+   <div class="clock glass"><div id="day"></div><div id="hour"></div></div>
+   <div id="place"></div>
+   <button id="mini" data-do="map" aria-label="校园地图"><canvas id="local"></canvas><b>北</b><span>地图　M</span></button>
+   <button class="glass tool" data-do="pause" aria-label="暂停" data-icon="pause"></button>
+   <button id="task" class="glass" data-do="missions" aria-label="任务手册"></button>
+   <button id="quick" class="glass" data-do="quick" hidden></button>
+   <div id="trail" hidden></div>
+   <div id="wheels">
+    <button class="glass" id="rideButton" data-do="ride"></button>
+    <button class="glass" id="brake" hidden>刹车</button>
+   </div>
+   <div id="rideStats" class="glass" hidden></div>
+   <div id="dot"></div><div id="mark"></div>
+   <div id="meters" class="glass"></div>
+   <div id="tools">
+     <button class="glass" data-do="leave" id="leave" hidden><i data-icon="exit"></i>出门</button>
+     <button class="glass" data-do="torch" id="torch" aria-label="手电筒"><i data-icon="light"></i><kbd>L</kbd></button>
+     <button class="glass" id="eat" data-do="eat" aria-label="吃饭"></button>
+     <button class="glass" id="heal" data-do="heal" aria-label="使用药包"></button>
+     <button class="glass" data-do="bag"><i data-icon="bag"></i>背包 <kbd>B</kbd></button>
+   </div>
+   <button id="prompt" data-do="interact" hidden></button>
+   <div id="hint"></div>
+   <div id="joystick"><i></i></div>
+ </div>
+ <section id="modal" hidden><div id="card"></div></section>
+ <div id="toast" role="status" hidden></div>
+</main>

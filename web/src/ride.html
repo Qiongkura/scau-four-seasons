@@ -3,6 +3,7 @@
  <div id="trail">
   <button id="atlas" title="更换起点和车漆" aria-label="地图，选择起点和车漆"><canvas id="rmap" width="300" height="300"></canvas></button>
   <button id="rideName" title="更换起点和车漆"><span id="rideCaption"></span><i data-i="next"></i></button>
+  <button id="roadOpen" aria-label="查看校园路网"><i data-i="overview"></i><span id="roadLabel">校园路网</span></button>
  </div>
  <div id="trip">
   <div><strong id="rate">0</strong><span id="rateUnit">km/h</span></div>
@@ -23,3 +24,22 @@
  </div>
  <div id="haltNote">前方受阻　转向或按 S 退车</div>
 </section>
+<dialog id="roadDialog" aria-labelledby="roadTitle">
+ <header><h2 id="roadTitle">五山路网</h2>
+  <div id="roadLayers" aria-label="对照图层">
+   <button data-layer="base">原图</button><button data-layer="osm">OSM 原线</button><button data-layer="model">校准版</button>
+  </div>
+  <button aria-label="关闭路网" id="roadClose"><i data-i="close"></i></button>
+ </header>
+ <div id="roadView">
+  <canvas id="roadCanvas" aria-label="五山校区路网，拖动平移，滚轮缩放"></canvas>
+  <div id="roadZoom"><button id="roadPlus" aria-label="放大路网">＋</button><button id="roadMinus" aria-label="缩小路网">−</button></div>
+  <div id="roadLegend"><span>车行道</span><span>步道</span><span>台阶</span></div>
+ </div>
+ <div id="roadControls">
+  <button id="roadMe">我的位置</button><button id="roadGate">牌坊门</button><button id="roadWest">西南门</button><button id="roadAll">全校</button>
+  <label id="showIssues"><input type="checkbox" id="roadIssues">标出碰撞</label>
+  <label><input type="checkbox" id="roadSwitch" checked>骑行时启用校准版</label>
+ </div>
+ <footer><span id="roadNote"></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></footer>
+</dialog>

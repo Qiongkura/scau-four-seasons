@@ -1,0 +1,14 @@
+{
+  "source": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E111_Map.tif",
+  "window": [
+    28019,
+    9924,
+    28451,
+    10200
+  ],
+  "north": 23.173000000000002,
+  "west": 113.33491666666667,
+  "dx": 8.333333333333333e-05,
+  "dy": 8.333333333333333e-05,
+  "sha256": "12a5e248e2ba36c9fb179c390ed59b29eba5e8d8b02898d3f15d9297b62f32dd"
+}

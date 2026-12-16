@@ -21,6 +21,7 @@ function mapAt(c){
  pen.translate(150,150);pen.rotate(-c.yaw*rad);
  pen.scale(1.54,1.54);pen.translate(-c.x,c.y);
  pen.drawImage(routeImage,-1728,-1248);
+ if(campusRoads.enabled)drawNetwork(pen,c.x,c.y,150,1.54,'model',true);
  if(c.trail.length>1){
   pen.beginPath();pen.strokeStyle='#78eaff';pen.lineWidth=2.75;pen.lineJoin='round';
   for(let [x,y] of c.trail)pen.lineTo(x,-y);pen.lineTo(c.x,-c.y);pen.stroke();
@@ -38,6 +39,8 @@ function rideHUD(){
  $('mileage').textContent=c.total<999.5?Math.round(c.total)+' m':(c.total*.001).toFixed(2)+' km';
  $('compass').textContent=['北','东北','东','东南','南','西南','西','西北'][((Math.round(c.yaw/45)%8)+8)%8];
  $('rideCaption').textContent=c.label;
+ const road=campusRoads.enabled&&campusRoads.nearest(c.x,c.y);
+ $('roadLabel').textContent=road?road.name.replace('（非正式名称）',''):'校园路网';
  $('ridePanel').classList.toggle('blocked',!!c.block);
  mapAt(c)
 }
@@ -158,7 +161,7 @@ function startMotor(){
  rideTick=performance.now();rideFrame=requestAnimationFrame(rideStep)
 }
 function rideStep(t){
- rideFrame=0;if(!cycle||dialog.open||document.hidden||!mode){haltRide();return}
+ rideFrame=0;if(!cycle||dialog.open||$('roadDialog').open||document.hidden||!mode){haltRide();return}
  const dt=clamp((t-rideTick)/1000,.001,.108);rideTick=t;
  const n=Math.ceil(dt*120);
  for(let k=0;k<n;k++)integrateRide(cycle,dt/n);

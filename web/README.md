@@ -1,5 +1,29 @@
 # 五山来信 · 骑小蓝
 
+另有独立的[《华农生存100天》初版](survival/README.md)，沿用本页的校园场景，加入 R74-J 道路高程拟合、步行地图、代表性室内和生存玩法。执行 `python web/survival/bundle.py` 生成 `web/dist/scau-100.html`，不会覆盖骑行入口。
+
+## 本地路网校准版
+
+运行 `python web/build.py` 后打开 `web/dist/wushan-ride.html`。点击小地图下面带地图图标的路名，可查看原图、OSM 原线和校准版。拖动地图平移，滚轮或加减按钮缩放。勾选「标出碰撞」可检查中心线与模型障碍的冲突。图层按钮只切换对照图，「骑行时启用校准版」负责切换小地图和三维地表效果。
+
+数据来自 [OpenStreetMap](https://www.openstreetmap.org/relation/12384400)，© OpenStreetMap contributors，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。[数据文件](src/network.json) 保留来源、抓取日期、原始快照摘要、道路编号和项目局部坐标。2026-12-15 快照包含校内 549 段及校门附近 5 段，按校界裁切后同一条路可分成多段。中心线和道路属性来自社区地图，宽度缺失时使用原项目道路分类估算。图中星号表示非正式名称。
+
+校准版在 [network.js](src/network.js) 中将岳洲路出入线接到牌坊两侧可通行的门洞，门外接至原环线。起点与西南门朝向按模型调整。三维近景在原有地面上补绘路面和方向提示，未移动建筑、树木或路缘，未修改高程和碰撞网格。桥隧、非零图层、步道和台阶不参与地面补绘。地图箭头来自单向属性，三维箭头是示意，不代表实地标线。请勿用于现实导航。
+
+### 更新数据和检查
+
+已有数据随网页打包，日常构建不用下载。更新时用 Python 3.10 和 Shapely 2 在独立目录运行原仓库的 [OSM 解析器](../src/campus/geo/parse_osm.py)，将 [OSM 快照](https://api.openstreetmap.org/api/0.6/map?bbox=113.337,23.152,113.369,23.171) 存成与脚本同目录的 `map.osm`，得到 `base.json`。在仓库根目录运行以下命令，将路径和日期换为实际值。
+
+```sh
+python web/import_roads.py web/dist/survey/base.json --date 2026-12-15
+node web/check_roads.cjs
+python web/build.py
+```
+
+检查脚本使用 Node.js 18+，每隔约 0.25 米检查车行中心线与原碰撞网格，并复测牌坊门直行 250 米和西南门直行 154 米。冲突按 OSM way ID 去重，表示某个采样点被挡，不表示整条道路无法通过。若校门附近的 OSM 节点或道路编号有变动，请同时复核接入点和起点。
+
+## 原版操作说明
+
 [下载离线版](https://github.com/KevinYoung-Kw/scau-four-seasons/releases/download/ride-v1.0.0/wushan-ride.html) · [小黄和小蓝的车模](../models/) · [作品展](../docs/showcase/) · [共建手册](../REFERENCE.md)
 
 下载后，用支持 WebGL 2 的新版 Chrome、Edge 或 Safari 打开 HTML。地图、模型、配乐都在文件里。当前骑行车辆为小蓝。车漆选项是网页创作功能，不能用来判断校园里有哪些车型。

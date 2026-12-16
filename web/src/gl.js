@@ -22,6 +22,7 @@ layout(location=3) in vec4 root;
 layout(location=4) in vec4 size;
 uniform highp int pass;
 uniform vec3 origin,unitMetres,bikePaint;
+uniform float pedalAngle;
 out vec3 w,normal,col;
 out float kind;
 out vec2 uv;
@@ -29,6 +30,20 @@ out float ao;
 void main(){
  w=origin+pos*unitMetres; col=paint.rgb;normal=normalIn;kind=paint.a*255.;uv=vec2(-1.);ao=1.;
  #ifndef TREE
+ // Commuter bike: rotate the crank about the bottom bracket. Both pedals
+ // stay horizontal on their respective pins rather than flipping over.
+ if(kind>31.5&&kind<34.5){
+   vec3 axis=vec3(1.,0.,0.);
+   if(kind<32.5){
+     vec3 centre=vec3(0.,-.076,-1.23263);
+     w=centre+twist(w-centre,axis,-pedalAngle);
+     normal=twist(normal,axis,-pedalAngle);
+   }else{
+     vec3 pin=vec3(0.,0.,kind<33.5?.159:-.159);
+     w+=twist(pin,axis,-pedalAngle)-pin;
+   }
+   kind=20.;
+ }
  if(kind>19.5&&kind<29.5){
    if(abs(kind-22.)<.2 && distance(paint.rgb*255.,vec3(29.,58.,73.))<1.&&abs(w.x)<.04&&w.y>.274&&w.y<.355)
      uv=vec2(w.x,(w.y-.31413)*1.077);
@@ -74,6 +89,8 @@ void main(){
 
    w=root.xyz+vec3(rot*(v.xy*size.xy),v.z*size.z);
    col=vec3(.325,.255,.197);normal=dir;ao=.85;
+   // Local trunk coordinates, independent of the model's changing elevation.
+   uv=vec2(-1.,w.z-root.z);if(palm||cedar||t==8.)uv.y+=20.;
  }else{
    v.xy*=lush;
    if(t==8.){v.xy*=.72;v.z*=.79;}
@@ -138,6 +155,9 @@ in vec2 uv;
 uniform sampler2D foliage,grain,shade,leafTex,bloomTex;
 uniform highp sampler2DShadow sunMap,sunFar;
 uniform sampler2D ambientMap,environment;
+uniform highp sampler2D roadTile;
+uniform vec2 roadOrigin;
+uniform float roadsEnabled;
 uniform vec3 farFocus;
 uniform float farRadius,farTexel,warmth;
 uniform vec3 haze,light;
@@ -209,6 +229,17 @@ void main(){
  if(fine>0.&&dist>142.&&smoothstep(142.,184.,dist)>hash12(floor(gl_FragCoord.xy)))discard;
  vec2 p=w.xy;
  int k=int(kind+.5);
+ float roadInk=0.;
+ if(roadsEnabled>.5 && (k==4||k==5) && abs(n.z)>.85 && dist<100.){
+   vec2 road=textureLod(roadTile,(p-roadOrigin)/256.+.5,clamp(log2(max(1.,dist*.12)),0.,4.)).rg;
+   float weight=1.-smoothstep(72.,100.,dist);
+   if(k==5)rgb*=1.-.075*weight*road.r;
+   if(k==4&&road.r>.01){
+     rgb=mix(rgb,vec3(.475,.482,.467),weight*road.r);
+     if(weight*road.r>.5)k=5;
+   }
+   roadInk=weight*road.g;
+ }
  bool tree=k==10;
  if(!tree && dot(ray,n)<0.)n=-n;
  vec3 geomN=n; // keep facade modules locked to the slab, independent of bump normals
@@ -287,6 +318,7 @@ void main(){
        rgb+=vec3(.034,.018,-.005)*stain*upclose;
      }
    }
+   rgb=mix(rgb,vec3(.89,.87,.77),roadInk*.84);
    if((k==0||k==1||k==11)&&dist<108.&&abs(n.z)<.3){
      float elev=w.z-(texture(ambientMap,(p+vec2(1728.,960.))/vec2(3456.,2208.)).g*32.-5.);
      vec2 face=vec2(dot(p,vec2(n.y,-n.x)),elev);
@@ -524,10 +556,11 @@ async function unpack(id){
  let str=new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'));
  return new Response(str).arrayBuffer();
 }
-async function openWorld(canvas){
+async function openWorld(canvas,environment=null){
  const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
  if(!gl||!window.DecompressionStream)throw Error('此浏览器不支持 WebGL 2 或本地解压');
  const groundPromise=unpack('land').then(groundModel);
+ const terrain=environment ? await environment.surface(await groundPromise,unpack) : null;
  let plants=await unpack('forest');
  const botanical=growTrees(await unpack('shoots'));
  async function loadAtlas(id){
@@ -551,7 +584,7 @@ async function openWorld(canvas){
   for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){let name=gl.getActiveUniform(p,i).name;u[name]=gl.getUniformLocation(p,name)}
   return {p,u};
  }
- const shaders=[litFS,shadowFS].map(f=>[false,true].map(t=>program(t?vertex.replace('precision highp float;', '#define TREE\nprecision highp float;'):vertex,f)));
+ const shaders=[environment?environment.materials(litFS):litFS,shadowFS].map(f=>[false,true].map(t=>program(t?vertex.replace('precision highp float;', '#define TREE\nprecision highp float;'):vertex,f)));
  function tex(i,wrap=gl.CLAMP_TO_EDGE){
   gl.activeTexture(gl.TEXTURE0+i);let t=gl.createTexture();gl.bindTexture(T,t);
   gl.texParameteri(T,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(T,gl.TEXTURE_WRAP_T,wrap);
@@ -589,9 +622,10 @@ async function openWorld(canvas){
  async function decode(id,level){
   const bytes=expandCells(await unpack(id)),len=new DataView(bytes).getUint32(0,true);
   const groups=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,len)));
-  const packed=new Uint8Array(bytes,4+len);
+  let packed=new Uint8Array(bytes,4+len);
   if(id==='pond')petalNormals(packed,groups);
   if(id==='blue')bikeNormals(packed);
+  if(terrain)packed=environment.geometry(terrain,id,packed,groups);
   let vao=gl.createVertexArray();gl.bindVertexArray(vao);
   if(id==="blue"){let at=setDigits(packed,940);dial={at,vbo:send(packed),last:940}}else send(packed);
   for(let [a,n,t,o]of [[0,3,gl.SHORT,0],[1,4,gl.UNSIGNED_BYTE,6],[2,3,gl.BYTE,10]]){
@@ -599,21 +633,40 @@ async function openWorld(canvas){
   }
   let first=0;
   const cells=groups.map(g=>{
-   let cell={n:g[0],summer:g[1],origin:g.slice(2,5),unit:g.slice(5,8),center:g.slice(8,11),r:g[11],first};
+   let cell={n:g[0],summer:g[1],origin:g.slice(2,5),unit:g.slice(5,8),center:g.slice(8,11),r:g[11],exterior:g[12]||0,first};
    first+=cell.n;return cell;
   });
   if(first*14!=packed.length)throw Error('Unexpected cell size');
   meshes.push({vao,cells,level,id});
+  if(id==='blue'&&environment&&typeof buildPedalBike==='function'){
+    const {data,hands}=buildPedalBike(packed,cells);
+    // Reuse original hand and sleeve ranges without another copy of the rider.
+    meshes.push({vao,cells:hands,level,id:'pedal'});
+    const frame=gl.createVertexArray();gl.bindVertexArray(frame);send(data);
+    attr(0,3,10,0);attr(1,4,10,3);attr(2,3,10,7);
+    meshes.push({vao:frame,level,id:'pedal',cells:[{origin:[0,0,0],unit:[1,1,1],n:data.length/10,first:0}]});
+  }
  }
  for(let [i,id]of ['ground','built','fine','pond','walls','shore','life'].entries())await decode(id,i);
  for(const id of ['urban','urban_near','streets','blue'])if(document.getElementById(id))await decode(id,id=='blue'?-1:id=='urban_near'?2:1);
+ if(environment){
+   for(const {data,center,r} of environment.extras(terrain)){
+     const vao=gl.createVertexArray();
+     gl.bindVertexArray(vao);send(data);
+     attr(0,3,10,0);attr(1,4,10,3);attr(2,3,10,7);
+     meshes.push({vao,level:1,id:'infill',cells:[{center,r,origin:[0,0,0],unit:[1,1,1],n:data.length/10,first:0}]});
+   }
+ }
  const tiles=[],p=new DataView(plants),nursery=new Float32Array(plants.byteLength/12*8);
  const heights=[10.5,12.8,9.5,8.6,15.4,13,8.5,8,11],widths=[4.2,6.4,4.9,4.3,2.9,3,3.7,3.9,4.25];
  let tile=null;
  for(let i=0;i<plants.byteLength;i+=12){
   let x=p.getInt16(i,true)/10,y=p.getInt16(i+2,true)/10,z=p.getInt16(i+4,true)/100,t=p.getUint8(i+6)%16,variant=p.getUint8(i+6)>>4;
+  if(terrain?.tree)[x,y,z]=terrain.tree(x,y,z);
+  else if(terrain)z+=terrain.delta(x,y);
+  if(terrain&&typeof streetTree==='function')[x,y,z]=streetTree(terrain,x,y,z,t);
   let k=Math.floor(x/47), l=Math.floor(y/47);
-  if(!tile||tile.k!=k||tile.l!=l||tile.variant!=variant){tile={k,l,variant,palm:t==5,center:[(k+.5)*47,(l+.5)*47,11],start:i/12,count:0};tiles.push(tile)}
+  if(!tile||tile.k!=k||tile.l!=l||tile.variant!=variant){tile={k,l,variant,palm:t==5,center:[(k+.5)*47,(l+.5)*47,terrain?z+7:11],start:i/12,count:0};tiles.push(tile)}
   tile.count++;
   let r=widths[t]*p.getUint8(i+8)/110;
   nursery.set([x,y,z,t,r,widths[t]*p.getUint8(i+9)/110,heights[t]*p.getUint8(i+10)/110,p.getUint8(i+7)/255+p.getUint8(i+11)/65400],i/12*8);
@@ -632,15 +685,22 @@ async function openWorld(canvas){
  for(let [i,img]of (await atlases).entries()){
   gl.activeTexture(gl.TEXTURE4+i);
   const t=gl.createTexture(),A=gl.TEXTURE_2D_ARRAY;gl.bindTexture(A,t);
-  let W=img.width>>1;gl.texStorage3D(A,1+Math.floor(Math.log2(W)),gl.RGBA8,W,W,4);
+  const twig=i===0&&environment&&document.getElementById('twigTex');
+  let W=img.width>>1;gl.texStorage3D(A,1+Math.floor(Math.log2(W)),gl.RGBA8,W,W,twig?5:4);
   const c=document.createElement('canvas');c.width=c.height=W;
-  const g=c.getContext('2d',{alpha:false});
+  const g=c.getContext('2d',{alpha:!!twig});
   for(let j=0;j<4;j++){
    g.drawImage(img,(j%2)*W,Math.floor(j/2)*W,W,W,0,0,W,W);
    gl.texSubImage3D(A,0,0,0,j,W,W,1,gl.RGBA,gl.UNSIGNED_BYTE,c)
   }
+  if(twig){
+   const sprig=await loadAtlas('twigTex');
+   g.clearRect(0,0,W,W);g.drawImage(sprig,0,0,W,W);
+   gl.texSubImage3D(A,0,0,0,4,W,W,1,gl.RGBA,gl.UNSIGNED_BYTE,c);
+   sprig.removeAttribute('src')
+  }
   gl.texParameteri(A,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(A,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(A);
-  let ext=gl.getExtension('EXT_texture_filter_anisotropic');if(ext)gl.texParameterf(A,ext.TEXTURE_MAX_ANISOTROPY_EXT,4);
+  let ext=gl.getExtension('EXT_texture_filter_anisotropic');if(ext)gl.texParameterf(A,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(environment&&!compact?12:4,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
   c.width=1;img.removeAttribute('src')
  }
  atlases=null;
@@ -660,7 +720,7 @@ async function openWorld(canvas){
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  const lakes=[[-505,358,195],[-343,241,108],[-711,-186,135],[-262,-224,106],[-1190,339,139],[156,326,101],[-431,-428,88]];
 
- const post=program(fullscreenVS,postFS),postFB=gl.createFramebuffer();
+ const post=program(fullscreenVS,environment?environment.atmosphere(postFS):postFS),postFB=gl.createFramebuffer();
  const screenColor=tex(10),screenDepth=tex(11);
  gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(T,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
  let postWidth=-1,postHeight=-1;
@@ -676,7 +736,40 @@ async function openWorld(canvas){
    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,T,screenDepth,0);
  }
  const marker=markerVisibility(gl,program);
+ const roadAtlas=roadSurfaceTile(gl,campusRoads);
  const shadowKeys=['',''];let lakeTimer=0;
+ environment?.lights?.upload(gl,17);
+ // A parked bike has one persistent cell. Only the moved bike is re-uploaded.
+ const parked=new Map();
+ function parkFleet(list,rider){
+   if(!environment?.fleet)return;
+   environment.fleet.park(list,rider);
+   const used=new Set();
+   for(const bike of list){
+     used.add(bike.id);
+     let mesh=parked.get(bike.id);
+     if(!mesh){
+       const vao=gl.createVertexArray();
+       mesh={id:'parked',vao,level:1,cells:[],buffer:gl.createBuffer()};
+       gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
+       attr(0,3,10,0);attr(1,4,10,3);attr(2,3,10,7);
+       parked.set(bike.id,mesh);meshes.push(mesh);
+     }
+     if(bike.id===rider){mesh.cells=[];continue}
+     const key=[bike.kind,bike.x,bike.y,bike.yaw].join('/');
+     if(key===mesh.key&&mesh.cells.length)continue;
+     const data=environment.fleet.build([bike]);
+     gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
+     gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+     mesh.key=key;
+     mesh.cells=[{origin:[0,0,0],unit:[1,1,1],center:[bike.x,bike.y,terrain.height(bike.x,bike.y)+.65],r:2,n:data.length/10,first:0}];
+   }
+   for(const [id,m] of parked)if(!used.has(id)){
+     gl.deleteBuffer(m.buffer);gl.deleteVertexArray(m.vao);
+     meshes.splice(meshes.indexOf(m),1);parked.delete(id);
+   }
+   gl.bindVertexArray(null);shadowKeys.fill('');
+ }
  // Use the moving frame interval, with hysteresis. No quality feedback from idle
  // frames or from the much cheaper ripple-only pass.
  let previous=0,slow=0,stable=0,tier=0;
@@ -700,20 +793,23 @@ async function openWorld(canvas){
   const R=[Math.cos(a),-Math.sin(a),0],U=cross(R,forward);
   const roll=cycle?.lean*.53||0;
   const rightV=R.map((v,i)=>v*Math.cos(roll)-U[i]*Math.sin(roll)),upV=cross(rightV,forward);
-  const sun=solarPosition(season,minutes);
+  const sun=solarPosition(season,environment?environment.solarMinute(minutes):minutes);
   const warmth=Math.pow(clamp((.90-sun[2])/.79,0,1),1.48);
   const haze=[[.795,.865,.924],[.706,.823,.905],[.898,.858,.786],[.844,.864,.878]][season].map((c,i)=>c+warmth*[.152,.039,-.099][i]);
   const light=[1.58+.284*warmth,1.425-.377*warmth,1.222-.63*warmth];
   const lightU=unit(cross(sun,[0,0,1])),lightV=cross(lightU,sun);
   const aspect=canvas.clientWidth/canvas.clientHeight;
   const level=loadLevel(moving);
-  const budget=moving?(compact?[1.12,.83,.60]:[3.25,2.10,1.28])[level]:(compact?2.65:7.6);
-  const density=moving?(compact?1.1:cycle?1.45:1.26):1.8;
-  const scale=Math.min(Math.max(density,devicePixelRatio),Math.sqrt(budget*1e6/(canvas.clientWidth*canvas.clientHeight)),2.0);
+  const precise=environment?.quality==='精细';
+  const budget=precise?(compact?(moving?2.2:3.6):8.4):
+    moving?(compact?[1.12,.83,.60]:[3.25,2.10,1.28])[level]:(compact?2.65:7.6);
+  const density=moving?(compact?1.1:(cycle||environment?.quality==='精细')?1.45:1.26):1.8;
+  const scale=Math.min(Math.max(density,devicePixelRatio),Math.sqrt(budget*1e6/(canvas.clientWidth*canvas.clientHeight)),2.0,environment?environment.scale(moving):2);
   let width=Math.round(canvas.clientWidth*scale),height=Math.round(canvas.clientHeight*scale);
   if(canvas.width!=width||canvas.height!=height){canvas.width=width;canvas.height=height}
   const fy=cycle?.wide?clamp(.90+.07*(aspect-1.60),.80,1.04):cycle?clamp(1.28+.34*(aspect-1.55),.815,1.67):Math.min(2.68,Math.max(1.56,aspect*1.46)),lens=[fy/aspect,fy],clipNear=cycle?.109:rig?clamp((eye[2]-70)*.007,.085,13):clamp(d*.020,d<1.5?.029:.092,18);
   const time=performance.now()/1000;
+  if(environment&&!cycle)environment.lens(lens,aspect,rig);
   // Two nested orthographic windows, snapped in light space. Rotating a camera does not
   // regenerate either target until its focus has moved into a different grid cell.
   function cascade(r,size,center){
@@ -729,14 +825,21 @@ async function openWorld(canvas){
   const {radius}=near;
   const hasMirror=(!(moving&&d>(compact?95:level?140:340))&&d<470&&lakes.some(([x,y,r])=>Math.hypot(focus[0]-x,focus[1]-y)<r+Math.min(98,d*.54)))?1:0;
   const uniforms={screen:[width,height],eye,forward,rightV,upV,sun,lightU,lightV,focus:near.focus,radius,farFocus:far.focus,farRadius:far.radius,farTexel:1/farRes,warmth,clipNear,phase:season,lens,haze,time,light,texel:1/res};
+  uniforms.roadsEnabled=campusRoads.enabled?1:0;
+  if(environment)Object.assign(uniforms,environment.lighting(minutes));
+  if(environment?.fleet)Object.assign(uniforms,environment.fleet.contacts(eye));
+  uniforms.roadOrigin=roadAtlas.update(eye);
+  if(environment)uniforms.riding=cycle?1:0;
   if(cycle){
-    Object.assign(uniforms,cycle.basis,{bikePaint,speedKmh:cycle.speed*3.6});
-    if(dial&&dial.last!==minutes){
+    Object.assign(uniforms,cycle.basis,{bikePaint,speedKmh:cycle.speed*3.6,pedalAngle:cycle.crank||0});
+    if(cycle.kind!=='pedal'&&dial&&dial.last!==minutes){
       gl.bindBuffer(gl.ARRAY_BUFFER,dial.vbo);gl.bufferSubData(gl.ARRAY_BUFFER,dial.at,lcdMesh(minutes));dial.last=minutes;
     }
   }
   function bind(pass,tree){
     let {p,u}=shaders[pass==1?1:0][tree];gl.useProgram(p);
+    if(u.roadTile!=null)gl.uniform1i(u.roadTile,roadAtlas.slot);
+    if(u.lampGrid!=null)gl.uniform1i(u.lampGrid,17);
     for(let [k,v]of Object.entries(uniforms))if(u[k]!=null){
      if(typeof v=='number')gl.uniform1f(u[k],v);
      else if(v.length==2)gl.uniform2fv(u[k],v);else gl.uniform3fv(u[k],v)
@@ -756,11 +859,13 @@ async function openWorld(canvas){
     return z>=-r&&Math.abs(dot(v,rightV))<=z/lens[0]+r*Math.hypot(1,1/lens[0])&&Math.abs(dot(v,upV))<=z/lens[1]+r*Math.hypot(1,1/lens[1]);
    }
    for(let m of meshes){
-     const bike=m.id=='blue';
+     const bike=m.id==='blue'||m.id==='pedal';
      if(bike&&(!cycle||pass==2||pass==1&&uniforms.radius>100))continue;
+     if(bike&&(m.id==='pedal')!==(cycle.kind==='pedal'))continue;
      gl.bindVertexArray(m.vao);if(u.fine!=null)gl.uniform1f(u.fine,m.level>=2?1:0);
      for(let c of m.cells){
        if(c.summer&&season!=c.summer||!bike&&!visible(c.center,c.r))continue;
+       if(environment&&typeof exteriorVisible==='function'&&!exteriorVisible(c,eye,pass,environment.quality))continue;
 
        if(m.level>=2&&Math.hypot(...subtract(c.center,eye))-c.r>(pass==1?200:184))continue;
        gl.uniform3fv(u.origin,c.origin);gl.uniform3fv(u.unitMetres,c.unit);
@@ -772,6 +877,7 @@ async function openWorld(canvas){
      if(!visible(t.center,47))continue;
      let len=Math.hypot(...subtract(t.center,eye));
      let radiusLOD=moving?(compact?[105,76,52]:[164,128,101])[level]:compact?135:164;
+     if(precise&&!compact)radiusLOD=184;
      let q=t.palm&&len<340?4:(len<radiusLOD&&pass!=2&&t.variant<4)?5+t.variant:len<210&&(!moving||!compact&&!level||len<115)&&pass!=2?3:len<380&&(!moving||!compact)?2:len<720?1:0;
      let batch=batches[q],last=batch[batch.length-1];
      if(last&&last.start+last.count==t.start)last.count+=t.count;
@@ -789,7 +895,7 @@ async function openWorld(canvas){
    }
   }
   function updateShadow(level,c,buffer,size){
-   const key=[...c.focus,c.radius,season,minutes,Math.floor(eye[0]/40),Math.floor(eye[1]/40),Math.floor(eye[2]/40),compact?moving:0,level].join('_');
+   const key=[...c.focus,c.radius,season,environment?environment.solarMinute(minutes):minutes,Math.floor(eye[0]/40),Math.floor(eye[1]/40),Math.floor(eye[2]/40),compact?moving:0,level].join('_');
    if(key==shadowKeys[level]&&!(cycle&&!level))return;
    uniforms.focus=c.focus;uniforms.radius=c.radius;
    gl.bindFramebuffer(gl.FRAMEBUFFER,buffer);gl.viewport(0,0,size,size);
@@ -814,6 +920,7 @@ async function openWorld(canvas){
    function polish(){
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindVertexArray(null);gl.disable(gl.DEPTH_TEST);
    gl.useProgram(post.p);const u=post.u;
+   if(environment)environment.post(gl,u,uniforms);
    gl.uniform1f(u.elapsed,performance.now()/1000);
    gl.uniform3fv(u.eye,eye);gl.uniform1i(u.glint,6);
    gl.uniform1i(u.noise,2);
@@ -836,5 +943,5 @@ async function openWorld(canvas){
   if(rig||d<190)project.filter=(points,done)=>marker.test(points,clipNear,canvas.clientWidth,canvas.clientHeight,done);
   return project;
  }
- return {draw,rest,land:await groundPromise};
+ return {draw,rest,parkFleet,land:terrain||await groundPromise};
 }
