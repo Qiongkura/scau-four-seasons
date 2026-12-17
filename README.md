@@ -1,3 +1,13 @@
+# 华山 · 西园餐厅 V11
+
+[下载完整模型和 4K 图集](https://github.com/Qiongkura/scau-four-seasons/releases/tag/xiyuan-v11.0) · [查看源码与复建步骤](models/xiyuan/) · [离线交互版](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11.html)
+
+从西园正门到湖畔广场，模型覆盖三层餐区、室外楼梯和露台。该分支独立展示西园，游戏与校园整校场景仍沿用原版本。
+
+[![西园餐厅 · 八个机位的 Blender 渲染拼图](docs/xiyuan/preview.jpg)](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11-collage.png)
+
+---
+
 # 华农生存100天
 
 这个分支将《华农生存100天》与 [华农四季数字校园 v1.2.6](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/84f8cc9) 合并。游戏从五山校区南门出发，载具按局停放。走到车旁按 R 上车，按 M 找车或查路线，按 J 查看任务。
