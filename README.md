@@ -1,22 +1,39 @@
-# 华山 · 西园餐厅 V11
+# 华农四季数字校园 · 五山校区
 
-[下载完整模型和 4K 图集](https://github.com/Qiongkura/scau-four-seasons/releases/tag/xiyuan-v11.0) · [查看源码与复建步骤](models/xiyuan/) · [离线交互版](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11.html)
+从南门骑车出发，挑战在华农生活 100 天。也可以单独走进西园饭堂，从湖边的弧形卡座逛到三楼露台。
 
-从西园正门到湖畔广场，模型覆盖三层餐区、室外楼梯和露台。该分支独立展示西园，游戏与校园整校场景仍沿用原版本。
+| 项目 | 快速入口 |
+| --- | --- |
+| **华农生存100天** · v0.2.2 | [离线启动](#启动游戏) · [操作与任务](web/survival/README.md) |
+| **西园餐厅** · V11.0 | [下载交互版](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11.html) · [Blender 工程](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11.blend) · [19 张 4K 渲染图](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11-gallery.zip) |
 
-[![西园餐厅 · 八个机位的 Blender 渲染拼图](docs/xiyuan/preview.jpg)](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11-collage.png)
+## 启动游戏
+
+下载并解压[本仓库源码](https://github.com/Qiongkura/scau-four-seasons/archive/refs/heads/main.zip)，或克隆仓库。在仓库根目录运行以下命令。
+
+```bash
+python web/survival/bundle.py
+```
+
+用 Edge 或 Chrome 打开生成的 `web/dist/scau-100.html`，点击「开始生存」。走到南门旁的单车前，按 **R** 上车，按住 **W** 骑行 25 米领取第一份餐食。按 **M** 查路线，按 **J** 看任务，按 **F** 进楼或取餐。
+
+游戏基于[华农四季数字校园 v1.2.6](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/84f8cc9)，包含 FABDEM 改编地形，限非商业使用。详见[数据来源与复建说明](web/survival/README.md)。
+
+## 西园餐厅 V11
+
+西园位于西湖北岸。模型还原了三层餐区、临街入口、湖畔广场和室外大楼梯。下载交互版后，用桌面浏览器打开 HTML 文件，即可切换机位、剖切楼层和测距。
+
+[![西园餐厅八机位渲染拼图，点击下载高清原图](docs/xiyuan/preview.jpg)](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11-collage.png)
+
+**完整 Blender 工程**内嵌 35 张贴图，按实例展开约 4,838 万个多边形，含远景和展示底板。高精度模型独立发布，游戏及整校场景继续使用原有建筑。
+
+[模型源码与复建步骤](models/xiyuan/) · [下载 GLB](https://github.com/Qiongkura/scau-four-seasons/releases/download/xiyuan-v11.0/Xiyuan-v11.glb) · [全部文件与校验值](https://github.com/Qiongkura/scau-four-seasons/releases/tag/xiyuan-v11.0)
 
 ---
 
-# 华农生存100天
+## 上游项目 · 华农四季数字校园
 
-这个分支将《华农生存100天》与 [华农四季数字校园 v1.2.6](https://github.com/KevinYoung-Kw/scau-four-seasons/tree/84f8cc9) 合并。游戏从五山校区南门出发，载具按局停放。走到车旁按 R 上车，按 M 找车或查路线，按 J 查看任务。
-
-在仓库根目录运行 `python web/survival/bundle.py`，用 Edge 或 Chrome 打开 `web/dist/scau-100.html` 即可离线游玩。游戏包含 FABDEM 改编地形，限非商业使用。详见[玩法、模型来源与复建说明](web/survival/README.md)。
-
-下方保留上游的项目介绍。上游的在线骑行入口与本分支的生存游戏分别构建。
-
----
+本仓库派生自 [KevinYoung-Kw/scau-four-seasons](https://github.com/KevinYoung-Kw/scau-four-seasons)。下方保留上游项目介绍和许可说明，其中的在线骑行为独立体验。
 
 <p align="center">
   <picture id="华农四季数字校园">
