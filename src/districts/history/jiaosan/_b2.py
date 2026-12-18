@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 NORTH=43.70
 CAB_Y=44.61
 BED_Y=CAB_Y-.39

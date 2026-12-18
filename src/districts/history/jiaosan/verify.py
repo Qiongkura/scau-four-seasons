@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 """Read-only post-build checks, run in Blender with the project loaded."""
 import bpy,math,json,os
 from mathutils import Vector

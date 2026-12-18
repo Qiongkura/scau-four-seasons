@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 # -*- coding: utf-8 -*-
 """渲染脚本: blender -b jiaosan3-v15.blend -P render.py -- [shot ...] [--samples N] [--res WxH] [--save]"""
 import bpy, sys, os, math

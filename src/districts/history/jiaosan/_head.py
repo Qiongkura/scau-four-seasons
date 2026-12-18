@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 # -*- coding: utf-8 -*-
 """华南农业大学 第三教学楼（教三）—— 独立可进入重构模型 v3
 Blender 5.3 headless:  blender -b -P build.py

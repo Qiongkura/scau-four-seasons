@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 """P27 走廊凹位。挂架、挂钩、水平台面、立面砖和伞均为模型几何。"""
 MAT_SPEC['rack_metal']=dict(kind='metal',c='BDC0C1',metal=.78,rough=.24)
 MAT_SPEC['rack_edge']=dict(kind='metal',c='737776',metal=.75,rough=.32)

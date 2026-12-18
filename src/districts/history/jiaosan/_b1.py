@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 H = 3.93
 NL = 6
 ROOF = 6 * H

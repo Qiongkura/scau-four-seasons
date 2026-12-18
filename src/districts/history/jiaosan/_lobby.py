@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 def dispenser(x,y,z):
     with K.tag('饮水机'):
         # Local origin at cabinet centre. Taps face west.

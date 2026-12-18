@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 # P28. Dimensions in metres. Local x increases towards the back of the class.
 MAT_SPEC['beech']=dict(kind='plain',c='C39156',rough=.30,bump=.09)
 MAT_SPEC['oak_top']=dict(kind='plain',c='985C2D',rough=.27,bump=.11)

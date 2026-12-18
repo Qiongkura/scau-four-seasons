@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 # Layout interpreted from the repeated floors of the SCAU examination plan.
 def brick_parapet(x,y,z,l,ang):
     B(F,x,y,z+.08,l,.255,.94,R,ang)

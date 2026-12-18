@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 # Photo-specific permanent fittings
 def display(x,y,z,t,k):
     a=t-pi/2

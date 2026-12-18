@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 
 # Instances of a branching tree, a clump of bamboo and a feather palm.
 plantings=[]

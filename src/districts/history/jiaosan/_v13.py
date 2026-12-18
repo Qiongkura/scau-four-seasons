@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 # Measurements in metres, relative to the entrance landing.
 MAT_SPEC['step_taupe']=dict(kind='plain',c='967D69',rough=.39,bump=.09)
 MAT_SPEC['step_nose']=dict(kind='plain',c='544E49',rough=.31,bump=.04)

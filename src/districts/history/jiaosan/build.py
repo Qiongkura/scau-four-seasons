@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 for part in ['_head.py','_b1.py','_umbrella.py','_b2.py','_garden.py','_details.py','_seating.py','_lobby.py','_site.py','_levels.py','_courts.py','_v13.py','_b3.py']:

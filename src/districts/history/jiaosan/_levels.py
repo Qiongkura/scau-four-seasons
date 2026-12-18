@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 # All levels measured from the gate landing.
 DROP=15*.16
 COURT=-DROP

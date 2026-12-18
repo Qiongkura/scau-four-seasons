@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 def site_routes():
     with K.tag('门前道路',zone='场地',layer='场地'):
         # north. One 3.25 m lane each way; two 1.8 m cycle lanes.
